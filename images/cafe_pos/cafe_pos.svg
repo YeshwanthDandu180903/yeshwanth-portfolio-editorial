@@ -1,0 +1,113 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="cpAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#00f2c3"/>
+    </linearGradient>
+    <linearGradient id="cpBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="cpGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="600" height="400" rx="16" fill="url(#cpBg)"/>
+
+  <!-- Subtle Grid Pattern -->
+  <path d="M0 60 H600 M0 120 H600 M0 180 H600 M0 240 H600 M0 300 H600 M0 360 H600" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <path d="M100 0 V400 M200 0 V400 M300 0 V400 M400 0 V400 M500 0 V400" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+
+  <!-- Glowing Ambiance -->
+  <circle cx="150" cy="190" r="95" fill="#f59e0b" fill-opacity="0.12" filter="url(#cpGlow)"/>
+  <circle cx="445" cy="200" r="105" fill="#00f2c3" fill-opacity="0.12" filter="url(#cpGlow)"/>
+
+  <!-- Left Box: QR Ordering -->
+  <g transform="translate(52, 115)">
+    <rect width="128" height="160" rx="12" fill="#0f172a" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    <text x="64" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="10" fill="#fbbf24" letter-spacing="1">GUEST QR APP</text>
+    <!-- Mini QR representation -->
+    <g transform="translate(36, 42)">
+      <rect width="56" height="56" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(245,158,11,0.4)"/>
+      <rect x="7" y="7" width="16" height="16" rx="2" fill="#fbbf24"/>
+      <rect x="33" y="7" width="16" height="16" rx="2" fill="#fbbf24"/>
+      <rect x="7" y="33" width="16" height="16" rx="2" fill="#fbbf24"/>
+      <rect x="28" y="28" width="8" height="8" rx="1" fill="#00f2c3"/>
+      <rect x="40" y="36" width="9" height="13" rx="1" fill="#38bdf8"/>
+    </g>
+    <text x="64" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#e2e8f0">Menu &amp; Orders</text>
+    <text x="64" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="#94a3b8">Waiter Assistance</text>
+  </g>
+
+  <!-- Connector 1 -->
+  <path d="M180 195 H224" stroke="url(#cpAccent)" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="224" cy="195" r="4" fill="#fbbf24"/>
+
+  <!-- Center Box: 7 Role-Based Staff Interfaces -->
+  <g transform="translate(224, 100)">
+    <rect width="152" height="190" rx="14" fill="#0b1120" stroke="url(#cpAccent)" stroke-width="1.5"/>
+    <text x="76" y="26" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="10" fill="#00f2c3" letter-spacing="0.8">7 STAFF INTERFACES</text>
+
+    <rect x="14" y="38" width="58" height="24" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="43" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#38bdf8">Gate</text>
+
+    <rect x="80" y="38" width="58" height="24" rx="5" fill="rgba(0,242,195,0.12)" stroke="rgba(0,242,195,0.35)"/>
+    <text x="109" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#00f2c3">Counter</text>
+
+    <rect x="14" y="69" width="58" height="24" rx="5" fill="rgba(168,85,247,0.14)" stroke="rgba(168,85,247,0.35)"/>
+    <text x="43" y="85" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#c084fc">Steward</text>
+
+    <rect x="80" y="69" width="58" height="24" rx="5" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.35)"/>
+    <text x="109" y="85" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#a5b4fc">Waiter</text>
+
+    <rect x="14" y="100" width="58" height="24" rx="5" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.4)"/>
+    <text x="43" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#fbbf24">Kitchen</text>
+
+    <rect x="80" y="100" width="58" height="24" rx="5" fill="rgba(244,63,94,0.14)" stroke="rgba(244,63,94,0.35)"/>
+    <text x="109" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#fb7185">Bar</text>
+
+    <rect x="47" y="131" width="58" height="22" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.35)"/>
+    <text x="76" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="#34d399">Valet</text>
+
+    <rect x="14" y="160" width="124" height="20" rx="5" fill="rgba(255,255,255,0.06)"/>
+    <text x="76" y="174" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#cbd5e1">tRPC • MySQL ACID</text>
+  </g>
+
+  <!-- Connector 2 -->
+  <path d="M376 195 H420" stroke="url(#cpBlue)" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="420" cy="195" r="4" fill="#38bdf8"/>
+
+  <!-- Right Box: Printing & On-Prem Infra -->
+  <g transform="translate(420, 115)">
+    <rect width="128" height="160" rx="12" fill="#0f172a" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    <text x="64" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="9.5" fill="#38bdf8" letter-spacing="0.8">INFRA &amp; POS</text>
+
+    <rect x="13" y="42" width="102" height="30" rx="6" fill="rgba(0,242,195,0.1)" stroke="rgba(0,242,195,0.3)"/>
+    <text x="64" y="61" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="#00f2c3">ESC/POS Printing</text>
+
+    <rect x="13" y="80" width="102" height="30" rx="6" fill="rgba(99,102,241,0.14)" stroke="rgba(99,102,241,0.35)"/>
+    <text x="64" y="99" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="#a5b4fc">Docker + Caddy</text>
+
+    <rect x="13" y="118" width="102" height="28" rx="6" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.35)"/>
+    <text x="64" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="#fbbf24">Cloudflare Tunnel</text>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="300" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="27" fill="#ffffff" letter-spacing="0.5">
+    Chapter 5 Café <tspan fill="#fbbf24">POS</tspan>
+  </text>
+  <text x="300" y="66" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="11" fill="#94a3b8" letter-spacing="2">
+    FLOOR MANAGEMENT &amp; BILLING SYSTEM
+  </text>
+  <text x="300" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="10" fill="#00f2c3" letter-spacing="1.4">
+    TYPESCRIPT • REACT • TRPC • MYSQL • DRIZZLE • CAPACITOR • DOCKER
+  </text>
+</svg>

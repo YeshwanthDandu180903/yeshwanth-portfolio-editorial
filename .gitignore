@@ -1,0 +1,51 @@
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Secret and Config files
+api.txt
+secrets.json
+config.py
+api_new.txt
+
+# Project specific - DO NOT PUSH
+portfolio/
+_archive/
+data/
+scripts/
+faiss_index/
+!rag_backend_new/faiss_index/
+
+
+rag_backend/
+DEPLOYMENT.md
+animation_config.md
+SECURITY.md
+GIT_PUSH_GUIDE.md
+
+HUGGINGFACE_UPLOAD.md
+# Temporary files
+*.log
+temp_*.html
+temp_*.css
+fix_*.py
+
+
+.vercel
+.env*

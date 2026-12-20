@@ -1,0 +1,1128 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="editorial" data-layout="stacked">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yeshwanth Dandu | AI Engineer &amp; Software Developer Portfolio — Generative AI, Multi-Tenant RAG, MLOps &amp; Full-Stack Systems">
+    <title>Yeshwanth Dandu | AI Engineer &amp; Software Developer</title>
+
+    <!-- Sync initial theme with main portfolio preference -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <!-- Google Fonts: Anton (tall condensed editorial display) + Montserrat & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Editorial Portfolio Stylesheet -->
+    <link rel="stylesheet" href="css/editorial.css?v=1">
+
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body>
+    <!-- Minimal Matching Navbar -->
+    <header class="preview-nav">
+        <a href="#top" class="preview-brand">YD<span>.</span></a>
+        <nav class="preview-nav-links">
+            <a class="nav-anchor" href="#about-intro">About</a>
+            <a class="nav-anchor" href="#updates">Updates</a>
+            <a class="nav-anchor" href="#skills">Skills</a>
+            <a class="nav-anchor" href="#experience">Experience</a>
+            <a class="nav-anchor" href="#projects">Projects</a>
+            <a class="nav-anchor" href="#certificates">Certifications</a>
+            <a class="nav-anchor" href="#education">Education</a>
+            <a class="nav-anchor" href="#contact">Contact</a>
+            <a class="back-existing-link" href="https://dandu-yeshwanth1809-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Classic v1
+            </a>
+            <button type="button" class="preview-theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Standalone Editorial Layered Hero -->
+    <main id="top">
+        <section class="editorial-hero" id="editorialHero">
+            <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+            <!-- Layer 1: Solid Background Headline -->
+            <div class="hero-name-layer hero-name-back" id="layerBack" aria-hidden="true">
+                <h1 class="hero-name-text">
+                    <span class="line-first">LET'S WORK</span>
+                    <span class="line-second">FOR AN IMPACT</span>
+                </h1>
+            </div>
+
+            <!-- Layer 2: Cutout Portrait PNG -->
+            <div class="hero-portrait-wrap" id="layerPortrait">
+                <img
+                    src="images/personal/yeshwanth_cutout.png"
+                    alt="Yeshwanth Dandu portrait"
+                    class="hero-portrait-img"
+                >
+            </div>
+
+            <!-- Layer 3: Outlined Foreground Headline (exact same geometry) -->
+            <div class="hero-name-layer hero-name-front" id="layerFront" aria-hidden="true">
+                <div class="hero-name-anchor">
+                    <div class="hero-name-text">
+                        <span class="line-first">LET'S WORK</span>
+                        <span class="line-second">FOR AN IMPACT</span>
+                    </div>
+                    <!-- Animated Bullseye Target right below headline (absolute so text stays pixel-locked) -->
+                    <div class="hero-target-wrap" aria-hidden="true">
+                        <svg class="hero-target-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Impact ripple ring -->
+                            <circle class="target-ripple" cx="62" cy="62" r="10" stroke-width="3" />
+                            <!-- Concentric target rings -->
+                            <circle class="target-ring target-ring-outer" cx="62" cy="62" r="46" stroke-width="5.5" />
+                            <circle class="target-ring target-ring-mid" cx="62" cy="62" r="32" stroke-width="5" />
+                            <circle class="target-ring target-ring-inner" cx="62" cy="62" r="18" stroke-width="4.5" />
+                            <!-- Bullseye center -->
+                            <circle class="target-bullseye" cx="62" cy="62" r="9.5" />
+                            <!-- Animated Dart -->
+                            <g class="target-dart">
+                                <!-- Fletching / feathers -->
+                                <path class="dart-feather" d="M18 14 C10 10, 8 18, 13 24 L25 32 L32 25 L24 13 C22 10, 19 11, 18 14 Z" />
+                                <path class="dart-feather" d="M14 23 C9 26, 10 34, 18 36 L27 31 L22 23 Z" />
+                                <!-- Dart shaft (tapered fill + outline matching icon) -->
+                                <path class="dart-shaft" d="M23 23 L58 58 L54 62 L19 27 Z" stroke-width="4" stroke-linejoin="round" />
+                                <path class="dart-shaft-line" d="M28 28 L33 23" stroke-width="3.5" stroke-linecap="round" />
+                                <!-- Tip needle hitting bullseye -->
+                                <path class="dart-tip" d="M56 56 L62 62" stroke-width="4.5" stroke-linecap="round" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 4: Editorial Corner Framing & CTAs -->
+            <div class="hero-corner corner-top-left">
+                <span class="corner-kicker">Presented by: Yeshwanth Dandu</span>
+                <span class="eh-status-pill">
+                    <span class="eh-pulse-dot"></span>
+                    Available for Opportunities
+                </span>
+            </div>
+
+            <div class="hero-corner corner-top-right">
+                <span class="corner-kicker">AI Engineer &amp; Software Dev</span>
+                <span class="corner-sub">Portfolio &middot; 2027</span>
+            </div>
+
+            <div class="hero-corner corner-bottom-left">
+                <p class="eh-typing-line">
+                    I am <span class="accent" id="typingTarget"></span><span class="eh-cursor">|</span>
+                </p>
+                <div class="eh-cta-row">
+                    <a href="mailto:yeshwanthdandu2003@gmail.com?subject=Job%20Opportunity%20-%20Yeshwanth%20Dandu" class="eh-btn eh-btn-primary">
+                        <i class="fas fa-briefcase"></i> Hire Me
+                    </a>
+                    <a href="#contact" class="eh-btn eh-btn-outline">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-corner corner-bottom-right">
+                <div class="eh-socials">
+                    <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yeshwanthdandu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="tel:+919346121267" aria-label="Call +91 9346121267">
+                        <i class="fas fa-phone-alt"></i>
+                    </a>
+                </div>
+                <span class="corner-sub">Hyderabad, India</span>
+            </div>
+        </section>
+
+        <!-- Page 2: Editorial About / Intro Spread -->
+        <section class="editorial-about" id="about-intro">
+            <div class="ea-container">
+                <!-- Top Metadata Bar -->
+                <div class="ea-topbar">
+                    <span class="ea-pill">AI &amp; Software Portfolio</span>
+                    <span class="ea-date">Hyderabad &middot; 2027</span>
+                </div>
+
+                <!-- Editorial Split: Bio (left) + 3 Impact Metrics (right) -->
+                <div class="ea-grid ea-grid--metrics">
+                    <div class="ea-content">
+                        <h2 class="ea-headline">
+                            HELLO, I&rsquo;M<br>
+                            YESHWANTH<br>
+                            DANDU
+                        </h2>
+
+                        <p class="ea-bio">
+                            Data Science graduate (B.Tech CSE, IARE, 2026 &middot; CGPA: 8.07) and
+                            <strong>AI Engineer &amp; Software Developer</strong> at <strong>Yugaas</strong>,
+                            focused on building scalable Machine Learning, Generative AI, and full-stack
+                            products. I&rsquo;ve engineered an EfficientNet-B2 MRI model achieving
+                            <strong>98% test accuracy</strong> on 7,000+ scans, architected
+                            <strong>ChatPlug</strong> (multi-tenant RAG SaaS), co-built <strong>Fitflix</strong>
+                            (live on iOS &amp; Android), and shipped <strong>SwayamMail</strong> and the
+                            <strong>Chapter 5 Caf&eacute; POS</strong> system.
+                        </p>
+
+                        <div class="ea-footer">
+                            <span class="ea-signature">Yeshwanth Dandu</span>
+                            <a href="#projects" class="ea-arrow-link" aria-label="Explore projects">
+                                <span class="ea-arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: 3 Impact Metrics -->
+                    <aside class="ea-metrics" aria-label="Engineering impact metrics">
+                        <div class="ea-metric-item">
+                            <span class="ea-metric-value">5</span>
+                            <div class="ea-metric-copy">
+                                <span class="ea-metric-label">Production Systems</span>
+                                <span class="ea-metric-desc">ChatPlug RAG, WhatsApp SaaS, Fitflix, SwayamMail &amp; Chapter 5 Caf&eacute; POS</span>
+                            </div>
+                        </div>
+
+                        <div class="ea-metric-item">
+                            <span class="ea-metric-value ea-metric-value--live">
+                                <span class="ea-live-dot" aria-hidden="true"></span>LIVE
+                            </span>
+                            <div class="ea-metric-copy">
+                                <span class="ea-metric-label">On iOS, Android &amp; Web</span>
+                                <span class="ea-metric-desc">Fitflix mobile app &amp; Next.js operations dashboard running in production</span>
+                            </div>
+                        </div>
+
+                        <div class="ea-metric-item">
+                            <span class="ea-metric-value">3</span>
+                            <div class="ea-metric-copy">
+                                <span class="ea-metric-label">Client &amp; Live Deployments</span>
+                                <span class="ea-metric-desc">Enterprise RAG client (ChatPlug), Fitflix (live) &amp; Chapter 5 Caf&eacute; POS</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: Insights / Latest Updates (Editorial Redesign) -->
+        <section class="editorial-updates" id="updates">
+            <div class="eu-container">
+                <!-- Left-aligned Editorial Topbar -->
+                <div class="eu-topbar">
+                    <div class="eu-topbar-left">
+                        <span class="eu-kicker">Insights</span>
+                        <h2 class="eu-title">Latest Updates</h2>
+                    </div>
+                    <a href="https://linkedin.com/in/yeshwanthdandu" target="_blank" rel="noopener noreferrer" class="eu-follow-link">
+                        <i class="fab fa-linkedin"></i>
+                        <span>Follow on LinkedIn</span>
+                        <span class="eu-follow-arrow">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Two Editorial Featured Posts -->
+                <div class="eu-featured-grid">
+                    <article class="eu-feature">
+                        <div class="eu-feature-meta">
+                            <span class="eu-tag">Featured &middot; AI / RAG</span>
+                            <span class="eu-date">Apr 2026</span>
+                        </div>
+                        <h3 class="eu-feature-title">ChatPlug &mdash; Multi-Tenant RAG SaaS</h3>
+                        <p class="eu-feature-desc">
+                            Collaborated with Sagun Varma to architect and engineer <strong>ChatPlug</strong>, a SaaS-based Multi-Tenant RAG system. Enables businesses to upload documents, build isolated knowledge bases, and connect intelligent chatbots to their websites using API keys.
+                        </p>
+                        <div class="eu-feature-footer">
+                            <span class="eu-feature-source"><i class="fab fa-linkedin"></i> LinkedIn Post</span>
+                            <a href="https://lnkd.in/p/dEftA_wH" target="_blank" rel="noopener noreferrer" class="eu-link-cta">
+                                <span>View Post</span>
+                                <span class="eu-cta-arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="eu-feature">
+                        <div class="eu-feature-meta">
+                            <span class="eu-tag">Featured &middot; Community</span>
+                            <span class="eu-date">Dec 2024</span>
+                        </div>
+                        <h3 class="eu-feature-title">Networking at T-Hub</h3>
+                        <p class="eu-feature-desc">
+                            Connecting with industry leaders at T-Hub Hyderabad. Engaging in deep discussions on Data Analysis, sharing insights, and building the future of tech networks.
+                        </p>
+                        <div class="eu-feature-footer">
+                            <span class="eu-feature-source"><i class="fab fa-linkedin"></i> LinkedIn Post</span>
+                            <a href="https://www.linkedin.com/posts/yeshwanthdandu_dataanalysis-thubhyderabad-networking-activity-7268920008246718464-NmaL?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAEq1cqUBL5oc3DOB_pm6IXo6RiMCsvBl8qg" target="_blank" rel="noopener noreferrer" class="eu-link-cta">
+                                <span>View Post</span>
+                                <span class="eu-cta-arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Recent Updates: Hairline Editorial Index -->
+                <div class="eu-index-header">
+                    <h3 class="eu-subtitle">Recent Updates</h3>
+                    <span class="eu-count">04 entries</span>
+                </div>
+
+                <div class="eu-index-list">
+                    <a href="https://linkedin.com/in/yeshwanthdandu" target="_blank" rel="noopener noreferrer" class="eu-index-row">
+                        <span class="eu-row-date">June 2026</span>
+                        <div class="eu-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">SwayamMail by Yugaas</h4>
+                                <span class="eu-row-tag">SaaS</span>
+                            </div>
+                            <p class="eu-row-desc">India-first transactional email infrastructure for OTPs &amp; notifications with developer APIs.</p>
+                        </div>
+                        <span class="eu-row-read">Read <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/posts/yeshwanthdandu_machinelearning-datascience-mlops-ugcPost-7421424452342771712-FDWC?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAEq1cqUBL5oc3DOB_pm6IXo6RiMCsvBl8qg" target="_blank" rel="noopener noreferrer" class="eu-index-row">
+                        <span class="eu-row-date">Jan 2026</span>
+                        <div class="eu-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">ML &amp; MLOps Ecosystem</h4>
+                                <span class="eu-row-tag">MLOps</span>
+                            </div>
+                            <p class="eu-row-desc">Exploring the synergy between Data Science and MLOps for scalable AI.</p>
+                        </div>
+                        <span class="eu-row-read">Read <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/posts/yeshwanthdandu_2025journey-oracle-generativeai-ugcPost-7413619654176436225-XbiY?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAEq1cqUBL5oc3DOB_pm6IXo6RiMCsvBl8qg" target="_blank" rel="noopener noreferrer" class="eu-index-row">
+                        <span class="eu-row-date">Dec 2025</span>
+                        <div class="eu-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">Oracle GenAI 2025</h4>
+                                <span class="eu-row-tag">Certification</span>
+                            </div>
+                            <p class="eu-row-desc">Certified in Oracle Cloud Infrastructure GenAI. Mastering LLMs &amp; Agents.</p>
+                        </div>
+                        <span class="eu-row-read">Read <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/posts/yeshwanthdandu_healthcareai-deeplearning-medicalimaging-ugcPost-7413601301118300161-TbWQ?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAEq1cqUBL5oc3DOB_pm6IXo6RiMCsvBl8qg" target="_blank" rel="noopener noreferrer" class="eu-index-row">
+                        <span class="eu-row-date">Dec 2025</span>
+                        <div class="eu-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">Healthcare AI</h4>
+                                <span class="eu-row-tag">Computer Vision</span>
+                            </div>
+                            <p class="eu-row-desc">Revolutionizing medical imaging with Deep Learning for tumor diagnosis.</p>
+                        </div>
+                        <span class="eu-row-read">Read <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4: Technical Skills (Editorial 5-Row Matrix) -->
+        <section class="editorial-skills" id="skills">
+            <div class="es-container">
+                <div class="es-topbar">
+                    <div>
+                        <span class="eu-kicker">Expertise</span>
+                        <h2 class="eu-title">Technical Skills</h2>
+                    </div>
+                    <div class="es-filter-bar" role="tablist" aria-label="Filter skills by role">
+                        <button type="button" class="es-filter-btn active" data-skill-filter="all">All</button>
+                        <button type="button" class="es-filter-btn" data-skill-filter="ai">AI / ML</button>
+                        <button type="button" class="es-filter-btn" data-skill-filter="fullstack">Full-Stack</button>
+                        <button type="button" class="es-filter-btn" data-skill-filter="cloud">Cloud &amp; Backend</button>
+                    </div>
+                </div>
+
+                <div class="es-matrix" id="skillsMatrix">
+                    <!-- 01 Languages -->
+                    <div class="es-row" data-roles="ai fullstack cloud">
+                        <div class="es-row-label">
+                            <span class="es-num">01</span>
+                            <h3 class="es-cat">Languages</h3>
+                        </div>
+                        <div class="es-skills">
+                            <span class="es-skill" data-roles="ai cloud">Python</span>
+                            <span class="es-skill" data-roles="fullstack cloud">TypeScript</span>
+                            <span class="es-skill" data-roles="cloud">Go</span>
+                            <span class="es-skill" data-roles="ai cloud">SQL</span>
+                            <span class="es-skill" data-roles="fullstack">Dart</span>
+                            <span class="es-skill" data-roles="fullstack">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- 02 GenAI & ML -->
+                    <div class="es-row" data-roles="ai">
+                        <div class="es-row-label">
+                            <span class="es-num">02</span>
+                            <h3 class="es-cat">GenAI &amp; ML</h3>
+                        </div>
+                        <div class="es-skills">
+                            <span class="es-skill" data-roles="ai">Multi-Tenant RAG</span>
+                            <span class="es-skill" data-roles="ai">LangChain</span>
+                            <span class="es-skill" data-roles="ai">LangGraph</span>
+                            <span class="es-skill" data-roles="ai">Qdrant</span>
+                            <span class="es-skill" data-roles="ai">FAISS</span>
+                            <span class="es-skill" data-roles="ai">BGE Embeddings</span>
+                            <span class="es-skill" data-roles="ai">Cross-Encoder Reranking</span>
+                            <span class="es-skill" data-roles="ai">Groq</span>
+                            <span class="es-skill" data-roles="ai">TensorFlow</span>
+                            <span class="es-skill" data-roles="ai">PyTorch</span>
+                            <span class="es-skill" data-roles="ai">Scikit-learn</span>
+                            <span class="es-skill" data-roles="ai">Prompt Engineering</span>
+                        </div>
+                    </div>
+
+                    <!-- 03 Backend & APIs -->
+                    <div class="es-row" data-roles="cloud fullstack">
+                        <div class="es-row-label">
+                            <span class="es-num">03</span>
+                            <h3 class="es-cat">Backend &amp; APIs</h3>
+                        </div>
+                        <div class="es-skills">
+                            <span class="es-skill" data-roles="ai cloud">FastAPI</span>
+                            <span class="es-skill" data-roles="ai cloud">Flask</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Node.js</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Express.js</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Bun</span>
+                            <span class="es-skill" data-roles="fullstack">tRPC</span>
+                            <span class="es-skill" data-roles="fullstack cloud">REST APIs</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Socket.IO</span>
+                            <span class="es-skill" data-roles="ai cloud">Pydantic</span>
+                            <span class="es-skill" data-roles="cloud">HMAC-SHA256 Webhooks</span>
+                        </div>
+                    </div>
+
+                    <!-- 04 Frontend & Mobile -->
+                    <div class="es-row" data-roles="fullstack">
+                        <div class="es-row-label">
+                            <span class="es-num">04</span>
+                            <h3 class="es-cat">Frontend &amp; Mobile</h3>
+                        </div>
+                        <div class="es-skills">
+                            <span class="es-skill" data-roles="fullstack">Next.js</span>
+                            <span class="es-skill" data-roles="fullstack">React</span>
+                            <span class="es-skill" data-roles="fullstack">Flutter</span>
+                            <span class="es-skill" data-roles="fullstack">Riverpod</span>
+                            <span class="es-skill" data-roles="fullstack">SQLite (Drift)</span>
+                            <span class="es-skill" data-roles="fullstack">Tailwind CSS</span>
+                            <span class="es-skill" data-roles="fullstack">Capacitor (Android)</span>
+                        </div>
+                    </div>
+
+                    <!-- 05 Cloud, Data & DevOps -->
+                    <div class="es-row" data-roles="cloud ai fullstack">
+                        <div class="es-row-label">
+                            <span class="es-num">05</span>
+                            <h3 class="es-cat">Cloud, Data &amp; DevOps</h3>
+                        </div>
+                        <div class="es-skills">
+                            <span class="es-skill" data-roles="cloud ai">AWS (EC2, S3, SES, SQS, SNS)</span>
+                            <span class="es-skill" data-roles="cloud ai">Docker</span>
+                            <span class="es-skill" data-roles="cloud fullstack ai">PostgreSQL</span>
+                            <span class="es-skill" data-roles="cloud fullstack">MongoDB</span>
+                            <span class="es-skill" data-roles="cloud fullstack">MySQL</span>
+                            <span class="es-skill" data-roles="cloud ai">Redis</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Supabase</span>
+                            <span class="es-skill" data-roles="fullstack cloud">Drizzle ORM</span>
+                            <span class="es-skill" data-roles="cloud">GitHub Actions</span>
+                            <span class="es-skill" data-roles="cloud">Caddy</span>
+                            <span class="es-skill" data-roles="cloud">Cloudflare Tunnel</span>
+                            <span class="es-skill" data-roles="ai">Power BI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiet bottom note -->
+                <div class="es-exploring">
+                    <span class="es-exploring-label">Currently Exploring</span>
+                    <span class="es-exploring-list">
+                        LLM Evaluation (Ragas) &middot; Multimodal AI &middot; Model Quantization (GGUF / vLLM) &middot; Distributed Systems
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 5: Work Experience (Editorial Hairline Ledger) -->
+        <section class="editorial-experience" id="experience">
+            <div class="ee-container">
+                <div class="eu-topbar">
+                    <div>
+                        <span class="eu-kicker">Journey</span>
+                        <h2 class="eu-title">Work Experience</h2>
+                    </div>
+                    <span class="eu-count">02 roles &middot; 2024&ndash;Present</span>
+                </div>
+
+                <div class="ee-list">
+                    <!-- Role 1: Yugaas (Current) -->
+                    <article class="ee-role">
+                        <div class="ee-meta">
+                            <span class="ee-date ee-date--current">
+                                <span class="ea-live-dot ee-dot" aria-hidden="true"></span>
+                                Mar 2026 &ndash; Present
+                            </span>
+                            <h3 class="ee-company">Yugaas</h3>
+                            <span class="ee-company-sub">Independent Engineering Team</span>
+                            <span class="ee-location"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</span>
+                        </div>
+
+                        <div class="ee-body">
+                            <h4 class="ee-role-title">AI Engineer &amp; Software Developer</h4>
+
+                            <!-- Sub-role 1: ChatPlug -->
+                            <div class="ee-subproject">
+                                <div class="ee-sub-head">
+                                    <h5 class="ee-sub-title">ChatPlug &mdash; Multi-Tenant RAG Platform</h5>
+                                    <div class="ee-badges">
+                                        <span class="ee-tag ee-tag--live">Client Deployed</span>
+                                        <span class="ee-tag">AI Engineer</span>
+                                    </div>
+                                </div>
+                                <ul class="ee-bullets">
+                                    <li>Developed an end-to-end RAG pipeline covering document ingestion, text extraction, semantic chunking, BGE embedding generation, Qdrant vector search, and cross-encoder reranking.</li>
+                                    <li>Implemented tenant-isolated knowledge bases and context-aware retrieval workflows, integrating Groq LLMs for document-grounded question answering.</li>
+                                    <li>Currently developing LLM evaluation workflows to assess response quality, contextual relevance, and retrieval performance.</li>
+                                </ul>
+                                <p class="ee-stack">
+                                    <span>Stack:</span> Python &middot; FastAPI &middot; PostgreSQL &middot; Qdrant &middot; Redis &middot; BGE Embeddings &middot; Cross-Encoder Reranking &middot; Groq &middot; Docker &middot; AWS EC2
+                                </p>
+                            </div>
+
+                            <!-- Sub-role 2: Fitflix -->
+                            <div class="ee-subproject">
+                                <div class="ee-sub-head">
+                                    <h5 class="ee-sub-title">Fitflix &mdash; Multi-Branch Fitness &amp; Telehealth Platform</h5>
+                                    <div class="ee-badges">
+                                        <span class="ee-tag ee-tag--live">LIVE &middot; Android &amp; iOS</span>
+                                        <span class="ee-tag">Software Developer</span>
+                                    </div>
+                                </div>
+                                <ul class="ee-bullets">
+                                    <li>Built Bun, Express.js, TypeScript, and MongoDB backend services on AWS EC2 with atomic seat/credit locks, waitlist auto-promotion, AWS S3 report storage, and in-app ZegoCloud video sessions with cloud recording.</li>
+                                    <li>Developed a Next.js front-desk dashboard for workout/diet plans, PT session logging, DNA/BCA report reviews, adherence tracking, Socket.IO SLA alerts, and live QR event check-in.</li>
+                                    <li>Built Flutter mobile features for member onboarding, class/PT/nutritionist booking, meal/barcode/sleep/habit tracking, coach&ndash;member chat, Apple Health / Health Connect sync, and SQLite (Drift) offline sync.</li>
+                                </ul>
+                                <p class="ee-stack">
+                                    <span>Stack:</span> TypeScript &middot; Dart &middot; Bun &middot; Express.js &middot; Next.js &middot; React &middot; Flutter &middot; MongoDB &middot; Mongoose &middot; SQLite (Drift) &middot; Riverpod &middot; Socket.IO &middot; AWS (EC2, S3) &middot; Firebase &middot; ZegoCloud
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Role 2: Makri Solutions -->
+                    <article class="ee-role">
+                        <div class="ee-meta">
+                            <span class="ee-date">May &ndash; June 2024</span>
+                            <h3 class="ee-company">Makri Solutions Pvt Ltd</h3>
+                            <span class="ee-company-sub">Internship</span>
+                            <span class="ee-location"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</span>
+                        </div>
+
+                        <div class="ee-body">
+                            <h4 class="ee-role-title">Data Analysis Intern</h4>
+                            <ul class="ee-bullets">
+                                <li>Analyzed Annual Health Survey (AHS) data covering 21M+ individuals and 4.32M+ households across 9 North Indian states through preprocessing, transformation, and exploratory analysis.</li>
+                                <li>Built interactive Power BI dashboards tracking IMR, MMR, TFR, fertility, institutional deliveries, and demographic indicators for district-level healthcare insights.</li>
+                                <li>Improved reporting reliability through cross-validation, data modeling, and accurate KPI-driven healthcare reports.</li>
+                            </ul>
+                            <p class="ee-stack">
+                                <span>Stack:</span> Python &middot; Pandas &middot; NumPy &middot; Matplotlib &middot; Seaborn &middot; Plotly &middot; Power BI &middot; Power Query &middot; DAX &middot; Excel
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 6: Selected Projects (Flagship Grid + Editorial Archive Index) -->
+        <section class="editorial-projects" id="projects">
+            <div class="ep-container">
+                <div class="es-topbar">
+                    <div>
+                        <span class="eu-kicker">Portfolio</span>
+                        <h2 class="eu-title">Selected Projects</h2>
+                    </div>
+                    <div class="es-filter-bar" role="tablist" aria-label="Filter projects by category">
+                        <button type="button" class="es-filter-btn active" data-proj-filter="all">All</button>
+                        <button type="button" class="es-filter-btn" data-proj-filter="production">Production</button>
+                        <button type="button" class="es-filter-btn" data-proj-filter="genai">GenAI &amp; RAG</button>
+                        <button type="button" class="es-filter-btn" data-proj-filter="mlops">MLOps &amp; Cloud</button>
+                        <button type="button" class="es-filter-btn" data-proj-filter="cv">Computer Vision</button>
+                        <button type="button" class="es-filter-btn" data-proj-filter="ml">Applied ML</button>
+                    </div>
+                </div>
+
+                <!-- Tier 1: Flagship Production Systems (2x2 Editorial Grid) -->
+                <div class="ep-flagship-grid" id="epFlagship">
+                    <!-- 1. ChatPlug -->
+                    <article class="ep-card" data-cats="production genai mlops">
+                        <div class="ep-thumb">
+                            <img src="images/chatplug/chatplug.svg" alt="ChatPlug Multi-Tenant RAG SaaS">
+                        </div>
+                        <div class="ep-card-body">
+                            <div class="ep-card-meta">
+                                <span class="ee-tag ee-tag--live">Client Deployed</span>
+                                <span class="eu-date">Multi-Tenant RAG &middot; 2026</span>
+                            </div>
+                            <h3 class="ep-card-title">ChatPlug</h3>
+                            <p class="ep-card-desc">
+                                End-to-end multi-tenant RAG SaaS with isolated Qdrant vector stores, BGE embeddings, cross-encoder reranking, Redis caching, and 1-line website chatbot embeds.
+                            </p>
+                            <div class="ep-card-footer">
+                                <span class="ep-stack">Python &middot; FastAPI &middot; Qdrant &middot; Redis &middot; Groq &middot; Docker &middot; AWS</span>
+                                <a href="https://github.com/YeshwanthDandu180903/Chatplug-RAG-Saas" target="_blank" rel="noopener noreferrer" class="ep-link">
+                                    Code <span class="eu-cta-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Fitflix -->
+                    <article class="ep-card" data-cats="production mlops">
+                        <div class="ep-thumb">
+                            <img src="images/fitflix/fitflix.svg" alt="Fitflix Mobile App & Web Dashboard">
+                        </div>
+                        <div class="ep-card-body">
+                            <div class="ep-card-meta">
+                                <span class="ee-tag ee-tag--live">LIVE &middot; iOS &amp; Android</span>
+                                <span class="eu-date">Fitness &amp; Telehealth &middot; 2026</span>
+                            </div>
+                            <h3 class="ep-card-title">Fitflix</h3>
+                            <p class="ep-card-desc">
+                                Multi-branch fitness platform with Bun/Express atomic booking workflows, Next.js front-desk dashboard, Flutter app with SQLite (Drift) offline sync, and ZegoCloud video classes.
+                            </p>
+                            <div class="ep-card-footer">
+                                <span class="ep-stack">Flutter &middot; Dart &middot; Next.js &middot; Bun &middot; MongoDB &middot; AWS</span>
+                                <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="ep-link">
+                                    GitHub <span class="eu-cta-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. SwayamMail -->
+                    <article class="ep-card" data-cats="production mlops">
+                        <div class="ep-thumb">
+                            <img src="images/swayammail/swayammail.svg" alt="SwayamMail Multi-Tenant Email Automation">
+                        </div>
+                        <div class="ep-card-body">
+                            <div class="ep-card-meta">
+                                <span class="ee-tag">SaaS Platform</span>
+                                <span class="eu-date">Email Automation &middot; 2026</span>
+                            </div>
+                            <h3 class="ep-card-title">SwayamMail</h3>
+                            <p class="ep-card-desc">
+                                India-first unified REST API for Email OTP, transactional mail, and campaigns using AWS SES, SQS priority queues + DLQ, a dedicated Go worker, and HMAC-SHA256 webhooks.
+                            </p>
+                            <div class="ep-card-footer">
+                                <span class="ep-stack">TypeScript &middot; Go &middot; Express &middot; AWS SES / SQS &middot; Supabase</span>
+                                <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="ep-link">
+                                    GitHub <span class="eu-cta-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Chapter 5 Cafe POS -->
+                    <article class="ep-card" data-cats="production mlops">
+                        <div class="ep-thumb">
+                            <img src="images/cafe_pos/cafe_pos.svg" alt="Chapter 5 Café POS & Floor Management">
+                        </div>
+                        <div class="ep-card-body">
+                            <div class="ep-card-meta">
+                                <span class="ee-tag ee-tag--live">On-Prem Client</span>
+                                <span class="eu-date">Chapter 5 Caf&eacute; &middot; 2026</span>
+                            </div>
+                            <h3 class="ep-card-title">Caf&eacute; POS &amp; Floor Management</h3>
+                            <p class="ep-card-desc">
+                                7 role-based staff apps + guest QR ordering, ESC/POS TCP thermal printing with auto IP recovery, MySQL ACID billing, and self-healing Docker/Caddy/Cloudflare Tunnel hosting.
+                            </p>
+                            <div class="ep-card-footer">
+                                <span class="ep-stack">TypeScript &middot; React &middot; tRPC &middot; MySQL &middot; Capacitor &middot; Docker</span>
+                                <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="ep-link">
+                                    GitHub <span class="eu-cta-arrow">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tier 2: More Systems & AI / ML Archive (Editorial Hairline Index) -->
+                <div class="eu-index-header">
+                    <h3 class="eu-subtitle">More Systems &amp; AI / ML Work</h3>
+                    <span class="eu-count" id="epArchiveCount">04 projects</span>
+                </div>
+
+                <div class="ep-archive" id="epArchive">
+                    <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="ep-row" data-cats="production genai mlops">
+                        <span class="ep-row-year">2026</span>
+                        <div class="ep-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">ChatPlug WhatsApp SaaS</h4>
+                                <span class="eu-row-tag">WhatsApp CRM &amp; AI</span>
+                            </div>
+                            <p class="eu-row-desc">Multi-tenant Meta WhatsApp Cloud API CRM with Go webhook worker, HMAC-SHA256 verification, RAG auto-replies, and human takeover controls.</p>
+                            <span class="ep-row-stack">Go &middot; TypeScript &middot; Next.js &middot; PostgreSQL &middot; ChatPlug RAG &middot; Docker &middot; Nginx</span>
+                        </div>
+                        <span class="eu-row-read">GitHub <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://github.com/YeshwanthDandu180903/BRAIN-TUMOR-CLASSIFICATION" target="_blank" rel="noopener noreferrer" class="ep-row" data-cats="cv">
+                        <span class="ep-row-year">2026</span>
+                        <div class="ep-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">Brain Tumor Classification</h4>
+                                <span class="eu-row-tag">Computer Vision &middot; 98% Acc</span>
+                            </div>
+                            <p class="eu-row-desc">Fine-tuned EfficientNet-B2 across 7,000+ MRI scans (4 classes) with Flask serving and automated structured PDF diagnostic reports.</p>
+                            <span class="ep-row-stack">TensorFlow &middot; Keras &middot; EfficientNet-B2 &middot; Flask &middot; ReportLab</span>
+                        </div>
+                        <span class="eu-row-read">Code <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://github.com/YeshwanthDandu180903/MLOPS-MOVIE-RECOMMENDATION-SYSTEM" target="_blank" rel="noopener noreferrer" class="ep-row" data-cats="mlops ml">
+                        <span class="ep-row-year">2026</span>
+                        <div class="ep-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">MLOps Movie Recommendation System</h4>
+                                <span class="eu-row-tag">MLOps &amp; RecSys</span>
+                            </div>
+                            <p class="eu-row-desc">TF-IDF cosine-similarity movie recommender deployed with Flask, MongoDB, AWS S3 model artifacts, Docker, and REST APIs.</p>
+                            <span class="ep-row-stack">Python &middot; Scikit-learn &middot; Flask &middot; MongoDB &middot; AWS S3 &middot; Docker</span>
+                        </div>
+                        <span class="eu-row-read">Code <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://github.com/YeshwanthDandu180903/DocQuery" target="_blank" rel="noopener noreferrer" class="ep-row" data-cats="genai">
+                        <span class="ep-row-year">2025</span>
+                        <div class="ep-row-body">
+                            <div class="eu-row-head">
+                                <h4 class="eu-row-title">DocuQuery</h4>
+                                <span class="eu-row-tag">GenAI &amp; RAG</span>
+                            </div>
+                            <p class="eu-row-desc">Upload PDFs, manuals, or spreadsheets and query them in plain English with exact page citations and highlighted sources.</p>
+                            <span class="ep-row-stack">Python &middot; LangChain &middot; FAISS &middot; BGE Embeddings &middot; Gradio</span>
+                        </div>
+                        <span class="eu-row-read">Code <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+                </div>
+
+                <div class="ep-all-wrap">
+                    <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="eu-follow-link">
+                        <i class="fab fa-github"></i>
+                        <span>View All Repositories on GitHub</span>
+                        <span class="eu-follow-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 7: Certifications (Editorial Hairline Index) -->
+        <section class="editorial-section" id="certificates">
+            <div class="ec-container">
+                <div class="eu-topbar">
+                    <div>
+                        <span class="eu-kicker">Credentials</span>
+                        <h2 class="eu-title">Certifications</h2>
+                    </div>
+                    <span class="eu-count">04 credentials</span>
+                </div>
+
+                <div class="ec-list">
+                    <a href="https://drive.google.com/file/d/1Fu1UMyPMP2wOBhkEtn_nBiwE7lX-qkBh/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ec-row">
+                        <span class="ec-num">01</span>
+                        <div class="ec-body">
+                            <div class="eu-row-head">
+                                <h3 class="eu-row-title">Oracle AI Vector Search Professional</h3>
+                                <span class="ee-tag ee-tag--live">Professional</span>
+                            </div>
+                            <span class="ec-meta">Oracle &middot; Exam 1Z0-184-25</span>
+                        </div>
+                        <span class="eu-row-read">Certificate <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/170ogGPnomGs2fo4yLT76azoDPmRy9bsx/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ec-row">
+                        <span class="ec-num">02</span>
+                        <div class="ec-body">
+                            <div class="eu-row-head">
+                                <h3 class="eu-row-title">Oracle Cloud Infrastructure 2025 &mdash; Generative AI Professional</h3>
+                                <span class="ee-tag ee-tag--live">Professional</span>
+                            </div>
+                            <span class="ec-meta">Oracle Cloud &middot; 2025</span>
+                        </div>
+                        <span class="eu-row-read">Certificate <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1QagQXKsjhwM87KXB1rgrnf1sEMeHe5_E/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ec-row">
+                        <span class="ec-num">03</span>
+                        <div class="ec-body">
+                            <div class="eu-row-head">
+                                <h3 class="eu-row-title">LLM Engineering: Master AI, LLMs &amp; Agents</h3>
+                                <span class="ee-tag">Certificate</span>
+                            </div>
+                            <span class="ec-meta">Udemy &middot; Apr &ndash; May 2025</span>
+                        </div>
+                        <span class="eu-row-read">Certificate <span class="eu-cta-arrow">&rarr;</span></span>
+                    </a>
+
+                    <div class="ec-row ec-row--static">
+                        <span class="ec-num">04</span>
+                        <div class="ec-body">
+                            <div class="eu-row-head">
+                                <h3 class="eu-row-title">GenAI Powered Data Analytics Job Simulation</h3>
+                                <span class="ee-tag">Simulation</span>
+                            </div>
+                            <span class="ec-meta">Forage &middot; July 2025</span>
+                        </div>
+                        <span class="ec-static-label">Completed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 8: Education (Editorial Academic Ledger) -->
+        <section class="editorial-section" id="education">
+            <div class="ec-container">
+                <div class="eu-topbar">
+                    <div>
+                        <span class="eu-kicker">Academic</span>
+                        <h2 class="eu-title">Education</h2>
+                    </div>
+                    <span class="eu-count">2020 &ndash; 2026</span>
+                </div>
+
+                <div class="ed-list">
+                    <div class="ed-row">
+                        <span class="ed-year">2023 &ndash; 2026</span>
+                        <div class="ed-body">
+                            <h3 class="ed-degree">B.Tech in CSE (Data Science)</h3>
+                            <span class="ed-school">Institute of Aeronautical Engineering (IARE), Hyderabad</span>
+                            <p class="ed-note">Graduated April 2026 &middot; Focused on deep learning, MLOps, and algorithmic problem solving.</p>
+                        </div>
+                        <div class="ed-score">
+                            <span class="ed-gpa">8.07</span>
+                            <span class="ed-scale">CGPA / 10</span>
+                        </div>
+                    </div>
+
+                    <div class="ed-row">
+                        <span class="ed-year">Apr 2023</span>
+                        <div class="ed-body">
+                            <h3 class="ed-degree">Diploma in Electrical &amp; Electronics Engineering</h3>
+                            <span class="ed-school">J N Govt. Polytechnic, Hyderabad</span>
+                        </div>
+                        <div class="ed-score">
+                            <span class="ed-gpa">8.41</span>
+                            <span class="ed-scale">GPA / 10</span>
+                        </div>
+                    </div>
+
+                    <div class="ed-row">
+                        <span class="ed-year">Mar 2020</span>
+                        <div class="ed-body">
+                            <h3 class="ed-degree">SSC</h3>
+                            <span class="ed-school">Krishnaveni High School, Peddapalli</span>
+                        </div>
+                        <div class="ed-score">
+                            <span class="ed-gpa">10.0</span>
+                            <span class="ed-scale">GPA / 10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 9: Contact (Editorial Split + EmailJS Quick Message) -->
+        <section class="editorial-section" id="contact">
+            <div class="ec-container">
+                <div class="eu-topbar">
+                    <div>
+                        <span class="eu-kicker">Connect</span>
+                        <h2 class="eu-title">Let&rsquo;s Connect</h2>
+                    </div>
+                    <span class="eu-count">Have an opportunity or project? Let&rsquo;s talk.</span>
+                </div>
+
+                <div class="ect-grid">
+                    <!-- Left: Direct Contact Hairline Directory -->
+                    <div class="ect-directory">
+                        <a href="mailto:yeshwanthdandu2003@gmail.com" class="ect-row">
+                            <span class="ect-label"><i class="fas fa-envelope"></i> Email</span>
+                            <span class="ect-value">yeshwanthdandu2003@gmail.com</span>
+                            <span class="eu-cta-arrow">&rarr;</span>
+                        </a>
+
+                        <a href="tel:+919346121267" class="ect-row">
+                            <span class="ect-label"><i class="fas fa-phone-alt"></i> Phone</span>
+                            <span class="ect-value">+91 9346121267</span>
+                            <span class="eu-cta-arrow">&rarr;</span>
+                        </a>
+
+                        <a href="https://linkedin.com/in/yeshwanthdandu" target="_blank" rel="noopener noreferrer" class="ect-row">
+                            <span class="ect-label"><i class="fab fa-linkedin-in"></i> LinkedIn</span>
+                            <span class="ect-value">linkedin.com/in/yeshwanthdandu</span>
+                            <span class="eu-cta-arrow">&rarr;</span>
+                        </a>
+
+                        <a href="https://github.com/YeshwanthDandu180903" target="_blank" rel="noopener noreferrer" class="ect-row">
+                            <span class="ect-label"><i class="fab fa-github"></i> GitHub</span>
+                            <span class="ect-value">github.com/YeshwanthDandu180903</span>
+                            <span class="eu-cta-arrow">&rarr;</span>
+                        </a>
+
+                        <a href="https://www.kaggle.com/danduyeshwanth" target="_blank" rel="noopener noreferrer" class="ect-row">
+                            <span class="ect-label"><i class="fab fa-kaggle"></i> Kaggle</span>
+                            <span class="ect-value">kaggle.com/danduyeshwanth</span>
+                            <span class="eu-cta-arrow">&rarr;</span>
+                        </a>
+
+                        <div class="ect-row ect-row--static">
+                            <span class="ect-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                            <span class="ect-value">Hyderabad, India</span>
+                            <span class="ect-open-dot" title="Available for opportunities"></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Message Form (EmailJS) -->
+                    <div class="ect-form-wrap">
+                        <h3 class="ect-form-title">Prefer a quick message?</h3>
+                        <p class="ect-form-sub">Send a short note and I&rsquo;ll get back to you soon.</p>
+
+                        <form id="contact-form" class="ect-form">
+                            <input type="hidden" name="from_name" value="Portfolio Visitor">
+                            <input type="hidden" name="subject" value="Quick Message from Portfolio">
+                            <textarea
+                                class="ect-textarea"
+                                id="message"
+                                name="message"
+                                rows="5"
+                                placeholder="Write a short message (include your email so I can reply)..."
+                                required
+                            ></textarea>
+                            <button type="submit" class="eh-btn eh-btn-primary ect-submit" id="ectSubmitBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send message</span>
+                                <span class="eu-cta-arrow">&rarr;</span>
+                            </button>
+                            <p class="ect-feedback" id="ectFeedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editorial Footer -->
+        <footer class="editorial-footer">
+            <div class="ef-container">
+                <div class="ef-left">
+                    <span class="ef-copy">&copy; 2027 Yeshwanth Dandu. All Rights Reserved.</span>
+                    <span class="ef-note">AI Engineer &amp; Software Developer &middot; Hyderabad, India</span>
+                </div>
+                <div class="ef-right">
+                    <a href="https://dandu-yeshwanth1809-portfolio.vercel.app" target="_blank" rel="noopener noreferrer" class="ef-link">Classic Portfolio &nearr;</a>
+                    <a href="#top" class="ef-link">Back to top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const themeBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+
+            function updateThemeIcon() {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            updateThemeIcon();
+
+            themeBtn.addEventListener('click', () => {
+                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                updateThemeIcon();
+            });
+
+            // JD Role Skills Highlighter
+            const skillRows = document.querySelectorAll('#skillsMatrix .es-row');
+            const skillItems = document.querySelectorAll('#skillsMatrix .es-skill');
+            document.querySelectorAll('[data-skill-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const role = btn.getAttribute('data-skill-filter');
+                    document.querySelectorAll('[data-skill-filter]').forEach(b => b.classList.toggle('active', b === btn));
+                    if (role === 'all') {
+                        skillRows.forEach(r => r.classList.remove('is-dimmed'));
+                        skillItems.forEach(s => s.classList.remove('is-dimmed', 'is-matched'));
+                        return;
+                    }
+                    skillRows.forEach(row => {
+                        const rowRoles = (row.getAttribute('data-roles') || '').split(' ');
+                        row.classList.toggle('is-dimmed', !rowRoles.includes(role));
+                    });
+                    skillItems.forEach(item => {
+                        const itemRoles = (item.getAttribute('data-roles') || '').split(' ');
+                        const match = itemRoles.includes(role);
+                        item.classList.toggle('is-matched', match);
+                        item.classList.toggle('is-dimmed', !match);
+                    });
+                });
+            });
+
+            // Role typing animation
+            const phrases = [
+                'building Multi-Tenant RAG',
+                'engineering AI Systems',
+                'shipping Full-Stack Apps',
+                'deploying MLOps Pipelines'
+            ];
+            const target = document.getElementById('typingTarget');
+            let pIdx = 0, cIdx = 0, deleting = false;
+
+            function typeLoop() {
+                const word = phrases[pIdx];
+                target.textContent = deleting ? word.slice(0, cIdx--) : word.slice(0, cIdx++);
+                if (!deleting && cIdx > word.length) {
+                    deleting = true;
+                    setTimeout(typeLoop, 1400);
+                    return;
+                }
+                if (deleting && cIdx < 0) {
+                    deleting = false;
+                    pIdx = (pIdx + 1) % phrases.length;
+                    cIdx = 0;
+                    setTimeout(typeLoop, 300);
+                    return;
+                }
+                setTimeout(typeLoop, deleting ? 38 : 68);
+            }
+            typeLoop();
+
+            // Project category filter
+            const epCards = document.querySelectorAll('#epFlagship .ep-card');
+            const epRows = document.querySelectorAll('#epArchive .ep-row');
+            const epArchiveCount = document.getElementById('epArchiveCount');
+            document.querySelectorAll('[data-proj-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-proj-filter');
+                    document.querySelectorAll('[data-proj-filter]').forEach(b => b.classList.toggle('active', b === btn));
+                    epCards.forEach(card => {
+                        const cats = (card.getAttribute('data-cats') || '').split(' ');
+                        card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+                    });
+                    let visibleRows = 0;
+                    epRows.forEach(row => {
+                        const cats = (row.getAttribute('data-cats') || '').split(' ');
+                        const show = (cat === 'all' || cats.includes(cat));
+                        row.style.display = show ? '' : 'none';
+                        if (show) visibleRows++;
+                    });
+                    if (epArchiveCount) {
+                        epArchiveCount.textContent = `${String(visibleRows).padStart(2, '0')} ${visibleRows === 1 ? 'project' : 'projects'}`;
+                    }
+                });
+            });
+
+            // Quick Message Form (EmailJS — matches index.html config)
+            try {
+                if (window.emailjs) {
+                    emailjs.init('YpTEACYMreCZL-Au7');
+                }
+            } catch (e) {
+                console.log('EmailJS not initialized');
+            }
+
+            const contactForm = document.getElementById('contact-form');
+            const feedback = document.getElementById('ectFeedback');
+            const submitBtn = document.getElementById('ectSubmitBtn');
+            if (contactForm && submitBtn && feedback) {
+                contactForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const originalHTML = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending...</span>';
+                    feedback.textContent = '';
+                    feedback.className = 'ect-feedback';
+
+                    if (!window.emailjs) {
+                        feedback.textContent = 'Message service unavailable. Please email yeshwanthdandu2003@gmail.com directly.';
+                        feedback.classList.add('is-error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalHTML;
+                        return;
+                    }
+
+                    emailjs.sendForm('service_4plh5ub', 'template_ttokroj', contactForm)
+                        .then(function () {
+                            feedback.textContent = 'Message sent! Thanks for reaching out — I will get back to you soon.';
+                            feedback.classList.add('is-success');
+                            contactForm.reset();
+                        }, function () {
+                            feedback.textContent = 'Something went wrong. Please email yeshwanthdandu2003@gmail.com directly.';
+                            feedback.classList.add('is-error');
+                        })
+                        .finally(function () {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalHTML;
+                        });
+                });
+            }
+
+            // Subtle mouse parallax separating text & portrait layers
+            const hero = document.getElementById('editorialHero');
+            const layerBack = document.getElementById('layerBack');
+            const layerFront = document.getElementById('layerFront');
+            const portrait = document.querySelector('.hero-portrait-img');
+
+            hero.addEventListener('mousemove', (e) => {
+                const rect = hero.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                // Keep back & front text layers perfectly locked together!
+                const tx = (nx * -10).toFixed(1);
+                const ty = (ny * -6).toFixed(1);
+                layerBack.style.transform = `translate(${tx}px, ${ty}px)`;
+                layerFront.style.transform = `translate(${tx}px, ${ty}px)`;
+                portrait.style.transform = `translate(${(nx * 12).toFixed(1)}px, ${(ny * 4).toFixed(1)}px)`;
+            });
+
+            hero.addEventListener('mouseleave', () => {
+                layerBack.style.transform = '';
+                layerFront.style.transform = '';
+                portrait.style.transform = '';
+            });
+        })();
+    </script>
+</body>
+
+</html>
