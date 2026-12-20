@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Editorial Portfolio Stylesheet -->
-    <link rel="stylesheet" href="css/editorial.css?v=23">
+    <link rel="stylesheet" href="css/editorial.css?v=24">
     <link rel="stylesheet" href="css/chat.css?v=4">
 
     <!-- Vercel Web Analytics -->
@@ -64,6 +64,14 @@
                     <i class="fas fa-chevron-down nav-resume-caret" aria-hidden="true"></i>
                 </button>
                 <div class="nav-resume-menu" id="resumeDropdownMenu" role="menu">
+                    <div class="nav-resume-notice" role="status">
+                        <span class="nav-resume-notice-title">
+                            <span class="nav-resume-dot" aria-hidden="true"></span>
+                            Updating Soon
+                        </span>
+                        <span class="nav-resume-notice-sub">Updated resumes will be available shortly.</span>
+                    </div>
+                    <!-- Re-enable once updated PDFs are ready in resumes/
                     <a role="menuitem" href="resumes/ai_engineer_resume.pdf" download="Yeshwanth_Dandu_AI_Engineer_Resume.pdf">
                         <span>AI Engineer</span>
                         <i class="fas fa-download" aria-hidden="true"></i>
@@ -80,6 +88,7 @@
                         <span>Data Analyst</span>
                         <i class="fas fa-download" aria-hidden="true"></i>
                     </a>
+                    -->
                 </div>
             </div>
             <button type="button" class="preview-theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">
@@ -629,8 +638,8 @@
                 <div class="ep-flagship-grid" id="epFlagship">
                     <!-- 1. ChatPlug -->
                     <article class="ep-card" data-cats="production genai mlops">
-                        <div class="ep-thumb">
-                            <img src="images/chatplug/chatplug.svg" alt="ChatPlug Multi-Tenant RAG SaaS">
+                        <div class="ep-thumb" style="background: #0a0a0a;">
+                            <img src="images/chatplug/chatplug_dashboard.jpg" alt="ChatPlug Multi-Tenant RAG SaaS Dashboard">
                         </div>
                         <div class="ep-card-body">
                             <div class="ep-card-meta">
@@ -652,8 +661,8 @@
 
                     <!-- 2. Fitflix -->
                     <article class="ep-card" data-cats="production mlops">
-                        <div class="ep-thumb">
-                            <img src="images/fitflix/fitflix.svg" alt="Fitflix Mobile App & Web Dashboard">
+                        <div class="ep-thumb ep-thumb--light" style="background: #f4f1e9;">
+                            <img src="images/fitflix/fitflix_app.png" alt="Fitflix Mobile App">
                         </div>
                         <div class="ep-card-body">
                             <div class="ep-card-meta">
@@ -706,7 +715,7 @@
                                 <span class="ee-tag ee-tag--live">On-Prem Client</span>
                                 <span class="eu-date">Chapter 5 Caf&eacute; &middot; 2026</span>
                             </div>
-                            <h3 class="ep-card-title">Caf&eacute; POS &amp; Floor Management</h3>
+                            <h3 class="ep-card-title">Caf&eacute; POS &amp; Floor Management App</h3>
                             <p class="ep-card-desc">
                                 7 role-based staff apps + guest QR ordering, ESC/POS TCP thermal printing with auto IP recovery, MySQL ACID billing, and self-healing Docker/Caddy/Cloudflare Tunnel hosting.
                             </p>

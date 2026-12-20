@@ -367,6 +367,38 @@ body {
     color: var(--eh-accent);
 }
 
+.nav-resume-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.65rem 0.78rem;
+}
+
+.nav-resume-notice-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--eh-text);
+    letter-spacing: 0.01em;
+}
+
+.nav-resume-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--eh-accent);
+    animation: ehPulse 2s infinite;
+    flex-shrink: 0;
+}
+
+.nav-resume-notice-sub {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--eh-text-muted);
+}
+
 /* Mobile Hamburger Button & Drawer (hidden on desktop) */
 .nav-hamburger-btn {
     display: none;
