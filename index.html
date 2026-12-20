@@ -26,8 +26,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Editorial Portfolio Stylesheet -->
-    <link rel="stylesheet" href="css/editorial.css?v=15">
-    <link rel="stylesheet" href="css/chat.css?v=3">
+    <link rel="stylesheet" href="css/editorial.css?v=23">
+    <link rel="stylesheet" href="css/chat.css?v=4">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -46,7 +46,7 @@
     <!-- Minimal Matching Navbar -->
     <header class="preview-nav">
         <a href="#top" class="preview-brand" id="navBrand" aria-label="Yeshwanth Dandu home">
-            <span class="brand-full">Yeshwanth Dandu<span class="brand-dot">.</span></span>
+            <span class="brand-full">Yeshwanth<span class="brand-last"> Dandu</span><span class="brand-dot">.</span></span>
             <span class="brand-short" aria-hidden="true">YD<span class="brand-dot">.</span></span>
         </a>
         <nav class="preview-nav-links">
@@ -229,15 +229,19 @@
                             DANDU
                         </h2>
 
-                        <p class="ea-bio" style="margin-bottom: 0;">
-                            Data Science graduate (B.Tech CSE, IARE, 2026 &middot; CGPA: 8.07) and
+                        <p class="ea-bio" style="margin-bottom: 1rem;">
                             <strong>AI Engineer &amp; Software Developer</strong> at <strong>Yugaas</strong>,
-                            focused on building scalable Machine Learning, Generative AI, and full-stack
-                            products. I&rsquo;ve engineered an EfficientNet-B2 MRI model achieving
-                            <strong>98% test accuracy</strong> on 7,000+ scans, architected
-                            <strong>ChatPlug</strong> (multi-tenant RAG SaaS), co-built <strong>Fitflix</strong>
-                            (live on iOS &amp; Android), and shipped <strong>SwayamMail</strong> and the
-                            <strong>Chapter 5 Caf&eacute; POS</strong> system.
+                            building production Generative AI and full-stack products with Python, FastAPI,
+                            TypeScript, Next.js, Flutter, and AWS.
+                        </p>
+
+                        <p class="ea-bio" style="margin-bottom: 0;">
+                            I&rsquo;ve architected <strong>ChatPlug</strong> (multi-tenant RAG SaaS),
+                            co-built <strong>Fitflix</strong> (live on iOS &amp; Android), shipped
+                            <strong>SwayamMail</strong> (email &amp; OTP API) and the <strong>Chapter 5 Caf&eacute; POS</strong>
+                            (on-prem billing, QR ordering &amp; floor management app),
+                            and fine-tuned an <strong>EfficientNet-B2</strong> MRI model (<strong>98% test accuracy</strong>,
+                            7,000+ scans). B.Tech CSE (Data Science), IARE &rsquo;26 &middot; CGPA 8.07.
                         </p>
                     </div>
 
@@ -412,9 +416,7 @@
                         <div class="es-skills">
                             <span class="es-skill" data-roles="ai cloud">Python</span>
                             <span class="es-skill" data-roles="fullstack cloud">TypeScript</span>
-                            <span class="es-skill" data-roles="cloud">Go</span>
                             <span class="es-skill" data-roles="ai cloud">SQL</span>
-                            <span class="es-skill" data-roles="fullstack">Dart</span>
                             <span class="es-skill" data-roles="fullstack">JavaScript</span>
                         </div>
                     </div>
@@ -437,6 +439,8 @@
                             <span class="es-skill" data-roles="ai">TensorFlow</span>
                             <span class="es-skill" data-roles="ai">PyTorch</span>
                             <span class="es-skill" data-roles="ai">Scikit-learn</span>
+                            <span class="es-skill" data-roles="ai">Transformers</span>
+                            <span class="es-skill" data-roles="ai">CNN</span>
                             <span class="es-skill" data-roles="ai">Prompt Engineering</span>
                         </div>
                     </div>
@@ -453,11 +457,9 @@
                             <span class="es-skill" data-roles="fullstack cloud">Node.js</span>
                             <span class="es-skill" data-roles="fullstack cloud">Express.js</span>
                             <span class="es-skill" data-roles="fullstack cloud">Bun</span>
-                            <span class="es-skill" data-roles="fullstack">tRPC</span>
                             <span class="es-skill" data-roles="fullstack cloud">REST APIs</span>
                             <span class="es-skill" data-roles="fullstack cloud">Socket.IO</span>
                             <span class="es-skill" data-roles="ai cloud">Pydantic</span>
-                            <span class="es-skill" data-roles="cloud">HMAC-SHA256 Webhooks</span>
                         </div>
                     </div>
 
@@ -494,8 +496,11 @@
                             <span class="es-skill" data-roles="fullstack cloud">Supabase</span>
                             <span class="es-skill" data-roles="fullstack cloud">Drizzle ORM</span>
                             <span class="es-skill" data-roles="cloud">GitHub Actions</span>
-                            <span class="es-skill" data-roles="cloud">Caddy</span>
+                            <span class="es-skill" data-roles="cloud fullstack">Vercel</span>
+                            <span class="es-skill" data-roles="ai cloud">Hugging Face Spaces</span>
                             <span class="es-skill" data-roles="cloud">Cloudflare Tunnel</span>
+                            <span class="es-skill" data-roles="ai">Pandas</span>
+                            <span class="es-skill" data-roles="ai">NumPy</span>
                             <span class="es-skill" data-roles="ai">Power BI</span>
                         </div>
                     </div>
@@ -505,7 +510,7 @@
                 <div class="es-exploring">
                     <span class="es-exploring-label">Currently Exploring</span>
                     <span class="es-exploring-list">
-                        LLM Evaluation (Ragas) &middot; Multimodal AI &middot; Model Quantization (GGUF / vLLM) &middot; Distributed Systems
+                        LLM Evaluation (RAG) &middot; Multimodal AI &middot; Model Quantization
                     </span>
                 </div>
             </div>
@@ -543,7 +548,6 @@
                                 <div class="ee-sub-head">
                                     <h5 class="ee-sub-title">ChatPlug &mdash; Multi-Tenant RAG Platform</h5>
                                     <div class="ee-badges">
-                                        <span class="ee-tag ee-tag--live">Client Deployed</span>
                                         <span class="ee-tag">AI Engineer</span>
                                     </div>
                                 </div>
@@ -630,7 +634,7 @@
                         </div>
                         <div class="ep-card-body">
                             <div class="ep-card-meta">
-                                <span class="ee-tag ee-tag--live">Client Deployed</span>
+                                <span class="ee-tag">SaaS Platform</span>
                                 <span class="eu-date">Multi-Tenant RAG &middot; 2026</span>
                             </div>
                             <h3 class="ep-card-title">ChatPlug</h3>
@@ -985,7 +989,6 @@
             <div class="ef-container">
                 <div class="ef-left">
                     <span class="ef-copy">&copy; 2027 Yeshwanth Dandu. All Rights Reserved.</span>
-                    <span class="ef-note">AI Engineer &amp; Software Developer &middot; Hyderabad, India</span>
                 </div>
                 <div class="ef-right">
                     <a href="#top" class="ef-link">Back to top &uarr;</a>
@@ -1047,7 +1050,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="js/config.js?v=1"></script>
     <script src="js/chat.js?v=1"></script>
-    <script src="js/motion.js?v=1"></script>
+    <script src="js/motion.js?v=2"></script>
     <script>
         (function () {
             const root = document.documentElement;

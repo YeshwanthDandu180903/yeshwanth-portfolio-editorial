@@ -1,5 +1,6 @@
 /* ==========================================================
    EDITORIAL MOTION ENGINE (Zero dependencies, GPU-composited)
+   Every page/section animates smoothly and replays on revisit.
    Respects prefers-reduced-motion automatically.
    ========================================================== */
 (function () {
@@ -78,23 +79,47 @@
     }, { passive: true });
     updateScrollUI();
 
-    // 3. Staggered Scroll Reveals (Sections, Headings, Cards, Rows, Dividers)
+    // 3. Staggered Scroll Reveals across ALL pages & footer
     const revealGroups = [
-        { selector: '.eu-topbar, .es-topbar, .ea-topbar', cls: 'm-reveal-head', stagger: 0 },
-        { selector: '.ea-headline, .ea-bio', cls: 'm-reveal-up', stagger: 90 },
-        { selector: '.ea-metric-item', cls: 'm-reveal-up', stagger: 100 },
-        { selector: '.eu-feature', cls: 'm-reveal-up', stagger: 110 },
-        { selector: '.eu-index-header', cls: 'm-reveal-head', stagger: 0 },
-        { selector: '.eu-index-row', cls: 'm-reveal-row', stagger: 55 },
-        { selector: '.es-row', cls: 'm-reveal-row', stagger: 60 },
+        // All section topbars (hairline ink-draw + kicker + title mask + side metadata)
+        { selector: '.ea-topbar, .eu-topbar, .es-topbar', cls: 'm-reveal-head', stagger: 0 },
+
+        // Page 2: About / Intro Spread
+        { selector: '.ea-headline', cls: 'm-reveal-mask', stagger: 0 },
+        { selector: '.ea-bio', cls: 'm-reveal-up', stagger: 120 },
+        { selector: '.ea-metrics', cls: 'm-reveal-head', stagger: 0 },
+        { selector: '.ea-metric-item', cls: 'm-reveal-row', stagger: 110 },
+
+        // Page 3: Insights / Latest Updates
+        { selector: '.eu-feature', cls: 'm-reveal-card', stagger: 120 },
+        { selector: '.eu-index-header', cls: 'm-reveal-up', stagger: 0 },
+        { selector: '.eu-index-row', cls: 'm-reveal-row', stagger: 60 },
+
+        // Page 4: Technical Skills
+        { selector: '.es-row', cls: 'm-reveal-row', stagger: 65 },
         { selector: '.es-exploring', cls: 'm-reveal-up', stagger: 0 },
+
+        // Page 5: Work Experience
         { selector: '.ee-role', cls: 'm-reveal-up', stagger: 120 },
-        { selector: '.ep-card', cls: 'm-reveal-card', stagger: 80 },
-        { selector: '.ep-row', cls: 'm-reveal-row', stagger: 55 },
-        { selector: '.ec-row', cls: 'm-reveal-row', stagger: 55 },
-        { selector: '.ed-row', cls: 'm-reveal-row', stagger: 80 },
-        { selector: '.ect-row', cls: 'm-reveal-row', stagger: 45 },
-        { selector: '.ect-form-wrap', cls: 'm-reveal-card', stagger: 90 }
+
+        // Page 6: Selected Projects
+        { selector: '.ep-card', cls: 'm-reveal-card', stagger: 90 },
+        { selector: '.ep-row', cls: 'm-reveal-row', stagger: 60 },
+        { selector: '.ep-all-wrap', cls: 'm-reveal-up', stagger: 0 },
+
+        // Page 7: Certifications
+        { selector: '.ec-row', cls: 'm-reveal-row', stagger: 65 },
+
+        // Page 8: Education
+        { selector: '.ed-row', cls: 'm-reveal-row', stagger: 90 },
+
+        // Page 9: Contact
+        { selector: '.ect-row', cls: 'm-reveal-row', stagger: 50 },
+        { selector: '.ect-form-wrap', cls: 'm-reveal-card', stagger: 100 },
+
+        // Footer
+        { selector: '.editorial-footer', cls: 'm-reveal-head', stagger: 0 },
+        { selector: '.editorial-footer .ef-container', cls: 'm-reveal-up', stagger: 0 }
     ];
 
     const observedTargets = [];
@@ -108,16 +133,41 @@
         });
     });
 
-    // Helper: Animated Count-Up for numbers (supports decimals)
-    function animateCount(el) {
-        if (el.dataset.counted === 'true') return;
+    // Assign per-skill wave stagger delays inside each Skills row
+    document.querySelectorAll('.es-row').forEach(row => {
+        row.querySelectorAll('.es-skill').forEach((chip, idx) => {
+            chip.style.setProperty('--s-delay', `${Math.min(90 + idx * 38, 560)}ms`);
+        });
+    });
+
+    // Assign per-bullet cascade delays inside each Experience role
+    document.querySelectorAll('.ee-role').forEach(role => {
+        role.querySelectorAll('.ee-bullets li').forEach((li, idx) => {
+            li.style.setProperty('--b-delay', `${Math.min(140 + idx * 75, 580)}ms`);
+        });
+    });
+
+    // Cache original numeric text once for safe replayable count-ups
+    document.querySelectorAll('.ea-metric-value, .ed-gpa').forEach(el => {
         const raw = (el.textContent || '').trim();
-        const match = raw.match(/^(\d+(?:\.\d+)?)$/);
-        if (!match) return;
+        if (/^\d+(?:\.\d+)?$/.test(raw)) {
+            el.dataset.countTarget = raw;
+        }
+    });
+
+    // Helper: Animated Count-Up for numbers (supports decimals + clean replay)
+    function animateCount(el) {
+        const raw = el.dataset.countTarget;
+        if (!raw || el.dataset.counted === 'true') return;
         el.dataset.counted = 'true';
-        const target = parseFloat(match[1]);
-        const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
-        const duration = 900;
+
+        if (el.dataset.countRaf) {
+            cancelAnimationFrame(Number(el.dataset.countRaf));
+        }
+
+        const target = parseFloat(raw);
+        const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+        const duration = 950;
         const start = performance.now();
 
         function step(now) {
@@ -127,15 +177,29 @@
             const value = target * eased;
             el.textContent = decimals > 0 ? value.toFixed(decimals) : String(Math.round(value));
             if (t < 1) {
-                requestAnimationFrame(step);
+                el.dataset.countRaf = String(requestAnimationFrame(step));
             } else {
-                el.textContent = match[1];
+                el.textContent = raw;
+                delete el.dataset.countRaf;
             }
         }
-        requestAnimationFrame(step);
+        el.dataset.countRaf = String(requestAnimationFrame(step));
     }
 
-    const io = new IntersectionObserver((entries) => {
+    function resetCount(el) {
+        if (!el.dataset.countTarget) return;
+        if (el.dataset.countRaf) {
+            cancelAnimationFrame(Number(el.dataset.countRaf));
+            delete el.dataset.countRaf;
+        }
+        el.dataset.counted = 'false';
+        const raw = el.dataset.countTarget;
+        const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+        el.textContent = decimals > 0 ? (0).toFixed(decimals) : '0';
+    }
+
+    // Reveal items as they enter the viewport
+    const revealIO = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             const el = entry.target;
@@ -150,12 +214,29 @@
                 const gpa = el.querySelector('.ed-gpa');
                 if (gpa) animateCount(gpa);
             }
-
-            io.unobserve(el);
         });
-    }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
-    observedTargets.forEach(el => io.observe(el));
+    observedTargets.forEach(el => revealIO.observe(el));
+
+    // Section-scoped reset: when a user scrolls completely past a section,
+    // reset its reveals so revisiting (scrolling back or clicking nav) replays cleanly.
+    const pageSections = document.querySelectorAll('main section:not(#editorialHero), .editorial-footer');
+    const resetIO = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) return;
+            const sec = entry.target;
+            if (sec.classList.contains('m-reveal')) {
+                sec.classList.remove('is-visible');
+            }
+            sec.querySelectorAll('.m-reveal.is-visible').forEach(child => {
+                child.classList.remove('is-visible');
+            });
+            sec.querySelectorAll('[data-count-target]').forEach(resetCount);
+        });
+    }, { threshold: 0, rootMargin: '80px 0px 80px 0px' });
+
+    pageSections.forEach(sec => resetIO.observe(sec));
 
     // 4. Desktop-only 3D micro-tilt + cursor sheen on Flagship Project Cards
     const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
@@ -191,7 +272,7 @@
         });
     }
 
-    // 6. Smooth re-entry fade on project filter clicks
+    // 6. Smooth re-entry pop on project filter clicks
     document.querySelectorAll('[data-proj-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
             setTimeout(() => {
@@ -199,14 +280,30 @@
                     if (el.style.display === 'none') return;
                     el.classList.remove('m-filter-pop');
                     void el.offsetWidth;
-                    el.style.setProperty('--m-pop-delay', `${Math.min(idx * 40, 240)}ms`);
+                    el.style.setProperty('--m-pop-delay', `${Math.min(idx * 45, 260)}ms`);
                     el.classList.add('m-filter-pop');
                 });
             }, 0);
         });
     });
 
-    // 7. Gentle idle ring pulse on closed chat bubble
+    // 7. Smooth pop highlight on skills role filter clicks
+    document.querySelectorAll('[data-skill-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setTimeout(() => {
+                const isAll = btn.getAttribute('data-skill-filter') === 'all';
+                const selector = isAll ? '#skillsMatrix .es-skill' : '#skillsMatrix .es-skill.is-matched';
+                document.querySelectorAll(selector).forEach((chip, idx) => {
+                    chip.classList.remove('m-skill-pop');
+                    void chip.offsetWidth;
+                    chip.style.setProperty('--s-pop-delay', `${Math.min(idx * 22, 260)}ms`);
+                    chip.classList.add('m-skill-pop');
+                });
+            }, 0);
+        });
+    });
+
+    // 8. Gentle idle ring pulse on closed chat bubble
     const chatToggle = document.getElementById('chat-toggle');
     if (chatToggle) {
         chatToggle.classList.add('m-chat-pulse');
