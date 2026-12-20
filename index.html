@@ -26,7 +26,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Editorial Portfolio Stylesheet -->
-    <link rel="stylesheet" href="css/editorial.css?v=1">
+    <link rel="stylesheet" href="css/editorial.css?v=15">
+    <link rel="stylesheet" href="css/chat.css?v=3">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -44,7 +45,10 @@
 <body>
     <!-- Minimal Matching Navbar -->
     <header class="preview-nav">
-        <a href="#top" class="preview-brand">YD<span>.</span></a>
+        <a href="#top" class="preview-brand" id="navBrand" aria-label="Yeshwanth Dandu home">
+            <span class="brand-full">Yeshwanth Dandu<span class="brand-dot">.</span></span>
+            <span class="brand-short" aria-hidden="true">YD<span class="brand-dot">.</span></span>
+        </a>
         <nav class="preview-nav-links">
             <a class="nav-anchor" href="#about-intro">About</a>
             <a class="nav-anchor" href="#updates">Updates</a>
@@ -54,14 +58,50 @@
             <a class="nav-anchor" href="#certificates">Certifications</a>
             <a class="nav-anchor" href="#education">Education</a>
             <a class="nav-anchor" href="#contact">Contact</a>
-            <a class="back-existing-link" href="https://dandu-yeshwanth1809-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i> Classic v1
-            </a>
+            <div class="nav-resume-wrap" id="resumeDropdownWrap">
+                <button type="button" class="nav-resume-btn" id="resumeDropdownBtn" aria-expanded="false" aria-haspopup="menu">
+                    <span>Resumes</span>
+                    <i class="fas fa-chevron-down nav-resume-caret" aria-hidden="true"></i>
+                </button>
+                <div class="nav-resume-menu" id="resumeDropdownMenu" role="menu">
+                    <a role="menuitem" href="resumes/ai_engineer_resume.pdf" download="Yeshwanth_Dandu_AI_Engineer_Resume.pdf">
+                        <span>AI Engineer</span>
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                    </a>
+                    <a role="menuitem" href="resumes/software_engineering_resume.pdf" download="Yeshwanth_Dandu_Software_Engineer_Resume.pdf">
+                        <span>Software Engineering</span>
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                    </a>
+                    <a role="menuitem" href="resumes/data_scientist_resume.pdf" download="Yeshwanth_Dandu_Data_Scientist_Resume.pdf">
+                        <span>Data Scientist</span>
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                    </a>
+                    <a role="menuitem" href="resumes/data_analyst_resume.pdf" download="Yeshwanth_Dandu_Data_Analyst_Resume.pdf">
+                        <span>Data Analyst</span>
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
             <button type="button" class="preview-theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">
                 <i class="fas fa-moon" id="themeIcon"></i>
             </button>
+            <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavMenu">
+                <i class="fas fa-bars" id="navHamburgerIcon" aria-hidden="true"></i>
+            </button>
         </nav>
     </header>
+
+    <!-- Mobile Navigation Drawer (hidden on desktop) -->
+    <div class="mobile-nav-menu" id="mobileNavMenu" aria-hidden="true">
+        <a href="#about-intro">About</a>
+        <a href="#updates">Updates</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </div>
 
     <!-- Standalone Editorial Layered Hero -->
     <main id="top">
@@ -92,41 +132,49 @@
                         <span class="line-first">LET'S WORK</span>
                         <span class="line-second">FOR AN IMPACT</span>
                     </div>
-                    <!-- Animated Bullseye Target right below headline (absolute so text stays pixel-locked) -->
-                    <div class="hero-target-wrap" aria-hidden="true">
-                        <svg class="hero-target-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Impact ripple ring -->
-                            <circle class="target-ripple" cx="62" cy="62" r="10" stroke-width="3" />
-                            <!-- Concentric target rings -->
-                            <circle class="target-ring target-ring-outer" cx="62" cy="62" r="46" stroke-width="5.5" />
-                            <circle class="target-ring target-ring-mid" cx="62" cy="62" r="32" stroke-width="5" />
-                            <circle class="target-ring target-ring-inner" cx="62" cy="62" r="18" stroke-width="4.5" />
-                            <!-- Bullseye center -->
-                            <circle class="target-bullseye" cx="62" cy="62" r="9.5" />
-                            <!-- Animated Dart -->
-                            <g class="target-dart">
-                                <!-- Fletching / feathers -->
-                                <path class="dart-feather" d="M18 14 C10 10, 8 18, 13 24 L25 32 L32 25 L24 13 C22 10, 19 11, 18 14 Z" />
-                                <path class="dart-feather" d="M14 23 C9 26, 10 34, 18 36 L27 31 L22 23 Z" />
-                                <!-- Dart shaft (tapered fill + outline matching icon) -->
-                                <path class="dart-shaft" d="M23 23 L58 58 L54 62 L19 27 Z" stroke-width="4" stroke-linejoin="round" />
-                                <path class="dart-shaft-line" d="M28 28 L33 23" stroke-width="3.5" stroke-linecap="round" />
-                                <!-- Tip needle hitting bullseye -->
-                                <path class="dart-tip" d="M56 56 L62 62" stroke-width="4.5" stroke-linecap="round" />
-                            </g>
-                        </svg>
+                    <!-- Tech Focus + Animated Bullseye Target right below headline (absolute so text stays pixel-locked) -->
+                    <div class="hero-target-row" aria-hidden="true">
+                        <div class="hero-domain-tags">
+                            <span>&bull; ML</span>
+                            <span>&bull; Deep Learning</span>
+                            <span>&bull; GEN AI</span>
+                        </div>
+                        <div class="hero-target-wrap">
+                            <svg class="hero-target-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Impact ripple ring -->
+                                <circle class="target-ripple" cx="62" cy="62" r="10" stroke-width="3" />
+                                <!-- Concentric target rings -->
+                                <circle class="target-ring target-ring-outer" cx="62" cy="62" r="46" stroke-width="5.5" />
+                                <circle class="target-ring target-ring-mid" cx="62" cy="62" r="32" stroke-width="5" />
+                                <circle class="target-ring target-ring-inner" cx="62" cy="62" r="18" stroke-width="4.5" />
+                                <!-- Bullseye center -->
+                                <circle class="target-bullseye" cx="62" cy="62" r="9.5" />
+                                <!-- Animated Dart -->
+                                <g class="target-dart">
+                                    <!-- Fletching / feathers -->
+                                    <path class="dart-feather" d="M18 14 C10 10, 8 18, 13 24 L25 32 L32 25 L24 13 C22 10, 19 11, 18 14 Z" />
+                                    <path class="dart-feather" d="M14 23 C9 26, 10 34, 18 36 L27 31 L22 23 Z" />
+                                    <!-- Dart shaft (tapered fill + outline matching icon) -->
+                                    <path class="dart-shaft" d="M23 23 L58 58 L54 62 L19 27 Z" stroke-width="4" stroke-linejoin="round" />
+                                    <path class="dart-shaft-line" d="M28 28 L33 23" stroke-width="3.5" stroke-linecap="round" />
+                                    <!-- Tip needle hitting bullseye -->
+                                    <path class="dart-tip" d="M56 56 L62 62" stroke-width="4.5" stroke-linecap="round" />
+                                </g>
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Layer 4: Editorial Corner Framing & CTAs -->
-            <div class="hero-corner corner-top-left">
-                <span class="corner-kicker">Presented by: Yeshwanth Dandu</span>
-                <span class="eh-status-pill">
-                    <span class="eh-pulse-dot"></span>
-                    Available for Opportunities
-                </span>
+            <!-- Top-Left Editorial Mantra -->
+            <div class="hero-mantra" aria-label="Research. Understand. Experiment. Implement.">
+                <span>Research<span class="mantra-dot">.</span></span>
+                <span>Understand<span class="mantra-dot">.</span></span>
+                <span>Experiment<span class="mantra-dot">.</span></span>
+                <span>Implement<span class="mantra-dot">.</span></span>
             </div>
+
+            <!-- Layer 4: Editorial Corner Framing & CTAs -->
 
             <div class="hero-corner corner-top-right">
                 <span class="corner-kicker">AI Engineer &amp; Software Dev</span>
@@ -181,7 +229,7 @@
                             DANDU
                         </h2>
 
-                        <p class="ea-bio">
+                        <p class="ea-bio" style="margin-bottom: 0;">
                             Data Science graduate (B.Tech CSE, IARE, 2026 &middot; CGPA: 8.07) and
                             <strong>AI Engineer &amp; Software Developer</strong> at <strong>Yugaas</strong>,
                             focused on building scalable Machine Learning, Generative AI, and full-stack
@@ -191,13 +239,6 @@
                             (live on iOS &amp; Android), and shipped <strong>SwayamMail</strong> and the
                             <strong>Chapter 5 Caf&eacute; POS</strong> system.
                         </p>
-
-                        <div class="ea-footer">
-                            <span class="ea-signature">Yeshwanth Dandu</span>
-                            <a href="#projects" class="ea-arrow-link" aria-label="Explore projects">
-                                <span class="ea-arrow">&rarr;</span>
-                            </a>
-                        </div>
                     </div>
 
                     <!-- Right: 3 Impact Metrics -->
@@ -630,8 +671,8 @@
 
                     <!-- 3. SwayamMail -->
                     <article class="ep-card" data-cats="production mlops">
-                        <div class="ep-thumb">
-                            <img src="images/swayammail/swayammail.svg" alt="SwayamMail Multi-Tenant Email Automation">
+                        <div class="ep-thumb ep-thumb--light">
+                            <img src="images/swayammail/swayammail_hero.jpg" alt="SwayamMail Multi-Tenant Email Automation Platform">
                         </div>
                         <div class="ep-card-body">
                             <div class="ep-card-meta">
@@ -653,8 +694,8 @@
 
                     <!-- 4. Chapter 5 Cafe POS -->
                     <article class="ep-card" data-cats="production mlops">
-                        <div class="ep-thumb">
-                            <img src="images/cafe_pos/cafe_pos.svg" alt="Chapter 5 Café POS & Floor Management">
+                        <div class="ep-thumb ep-thumb--photo">
+                            <img src="images/cafe_pos/chapter_5.jpg" alt="Chapter 5 Café Speciality Coffee POS &amp; Floor Management">
                         </div>
                         <div class="ep-card-body">
                             <div class="ep-card-meta">
@@ -947,14 +988,66 @@
                     <span class="ef-note">AI Engineer &amp; Software Developer &middot; Hyderabad, India</span>
                 </div>
                 <div class="ef-right">
-                    <a href="https://dandu-yeshwanth1809-portfolio.vercel.app" target="_blank" rel="noopener noreferrer" class="ef-link">Classic Portfolio &nearr;</a>
                     <a href="#top" class="ef-link">Back to top &uarr;</a>
                 </div>
             </div>
         </footer>
     </main>
 
+    <!-- Editorial RAG Chatbot Widget -->
+    <div class="chat-widget" aria-label="AI Portfolio Assistant">
+        <div id="chat-window" class="chat-window" role="dialog" aria-label="Ask Yeshwanth's AI Agent">
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <img src="images/personal/yeshwanth_cutout.png" alt="Yeshwanth's AI Agent" class="chat-avatar">
+                    <div class="chat-title-wrap">
+                        <h4 class="chat-title">Yeshwanth&rsquo;s AI Agent</h4>
+                        <span class="chat-status">
+                            <span class="chat-status-dot" aria-hidden="true"></span>
+                            RAG Assistant &middot; Online
+                        </span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button type="button" id="chat-expand-btn" class="chat-icon-btn" aria-label="Expand chat">
+                        <i class="fas fa-expand-alt"></i>
+                    </button>
+                    <button type="button" id="chat-close-btn" class="chat-icon-btn" aria-label="Close chat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-msg bot">
+                    Hello! I&rsquo;m Yeshwanth&rsquo;s AI portfolio assistant. Ask me about his experience at Yugaas, shipped systems, skills, or role fit!
+                </div>
+                <div class="chat-suggestions">
+                    <button type="button" class="chat-chip">Skills?</button>
+                    <button type="button" class="chat-chip">Is he fit for AI Engineer?</button>
+                    <button type="button" class="chat-chip">Tell me about ChatPlug</button>
+                    <button type="button" class="chat-chip">Tell me about Fitflix</button>
+                    <button type="button" class="chat-chip">Tell me about SwayamMail</button>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask about projects, skills, or experience..." autocomplete="off">
+                <button type="button" id="chat-send-btn" class="chat-send-btn" aria-label="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" id="chat-toggle" class="chat-toggle" aria-label="Open AI chat assistant" aria-expanded="false">
+            <i class="fas fa-comments" id="chat-icon"></i>
+        </button>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="js/config.js?v=1"></script>
+    <script src="js/chat.js?v=1"></script>
+    <script src="js/motion.js?v=1"></script>
     <script>
         (function () {
             const root = document.documentElement;
@@ -1096,6 +1189,71 @@
                             submitBtn.innerHTML = originalHTML;
                         });
                 });
+            }
+
+            // Mobile Hamburger Menu
+            const hamburgerBtn = document.getElementById('navHamburgerBtn');
+            const hamburgerIcon = document.getElementById('navHamburgerIcon');
+            const mobileMenu = document.getElementById('mobileNavMenu');
+            if (hamburgerBtn && mobileMenu) {
+                const setMobileMenu = (open) => {
+                    mobileMenu.classList.toggle('open', open);
+                    mobileMenu.setAttribute('aria-hidden', String(!open));
+                    hamburgerBtn.setAttribute('aria-expanded', String(open));
+                    if (hamburgerIcon) {
+                        hamburgerIcon.className = open ? 'fas fa-times' : 'fas fa-bars';
+                    }
+                };
+                hamburgerBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setMobileMenu(!mobileMenu.classList.contains('open'));
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => setMobileMenu(false));
+                });
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                        setMobileMenu(false);
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') setMobileMenu(false);
+                });
+            }
+
+            // Resumes Dropdown
+            const resumeWrap = document.getElementById('resumeDropdownWrap');
+            const resumeBtn = document.getElementById('resumeDropdownBtn');
+            if (resumeWrap && resumeBtn) {
+                const closeResumeMenu = () => {
+                    resumeWrap.classList.remove('open');
+                    resumeBtn.setAttribute('aria-expanded', 'false');
+                };
+                resumeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = resumeWrap.classList.toggle('open');
+                    resumeBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+                document.addEventListener('click', (e) => {
+                    if (!resumeWrap.contains(e.target)) closeResumeMenu();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeResumeMenu();
+                });
+            }
+
+            // Dynamic Navbar Brand: "Yeshwanth Dandu." everywhere except Page 2 (#about-intro -> "YD.")
+            const navBrand = document.getElementById('navBrand');
+            const aboutSection = document.getElementById('about-intro');
+            if (navBrand && aboutSection) {
+                const updateNavBrand = () => {
+                    const rect = aboutSection.getBoundingClientRect();
+                    const onAboutPage = rect.top <= 160 && rect.bottom >= 220;
+                    navBrand.classList.toggle('is-compact', onAboutPage);
+                };
+                updateNavBrand();
+                window.addEventListener('scroll', updateNavBrand, { passive: true });
+                window.addEventListener('resize', updateNavBrand, { passive: true });
             }
 
             // Subtle mouse parallax separating text & portrait layers
