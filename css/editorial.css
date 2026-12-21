@@ -374,6 +374,12 @@ body {
     padding: 0.65rem 0.78rem;
 }
 
+.nav-resume-menu a + .nav-resume-notice {
+    margin-top: 0.2rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--eh-glass-border);
+}
+
 .nav-resume-notice-title {
     display: inline-flex;
     align-items: center;

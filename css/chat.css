@@ -144,6 +144,21 @@
     height: 6px;
     border-radius: 50%;
     background: var(--eh-accent);
+    transition: background-color 0.25s ease;
+}
+
+.chat-status-dot.waking {
+    background: #d97706;
+    animation: chatPulse 1.4s ease-in-out infinite;
+}
+
+.chat-status-dot.offline {
+    background: #b45309;
+}
+
+@keyframes chatPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
 }
 
 .chat-header-actions {
@@ -204,6 +219,59 @@
     background: var(--eh-btn-bg);
     color: var(--eh-btn-fg);
     border-bottom-right-radius: 2px;
+}
+
+.chat-msg.chat-msg-error,
+.chat-msg.chat-msg-fallback {
+    border-color: rgba(217, 119, 6, 0.38);
+}
+
+.chat-msg-note {
+    display: block;
+    margin-top: 0.45rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--eh-glass-border);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--eh-text-muted);
+}
+
+.chat-msg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+}
+
+.chat-retry-btn {
+    border: 1px solid var(--eh-accent-border);
+    background: var(--eh-accent-soft);
+    color: var(--eh-accent);
+    font-family: inherit;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 0.24rem 0.56rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.chat-retry-btn:hover {
+    background: var(--eh-accent);
+    color: #ffffff;
+}
+
+.chat-inline-link {
+    color: var(--eh-accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.chat-inline-link:hover {
+    opacity: 0.85;
 }
 
 /* Suggestion chips */

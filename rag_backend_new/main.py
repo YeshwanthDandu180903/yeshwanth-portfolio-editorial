@@ -1,79 +1,147 @@
+import logging
+import os
+import sys
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-import os
-from dotenv import load_dotenv
-import sys
 
 # Add current directory to path just in case
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+load_dotenv()
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
+
 # Import our RAG agent
 try:
-    import rag_agent
-    print(f"DEBUG PRE-IMPORT: Loading rag_agent from: {rag_agent.__file__}")
-    from rag_agent import PortfolioAgent
-except ImportError:
-    print("Warning: Could not import rag_agent. Ensure rag_agent.py is in the same directory.")
+    from rag_agent import AIProviderError, PortfolioAgent
+except ImportError as e:
+    logger.warning("Could not import rag_agent: %s", e)
     PortfolioAgent = None
-
-load_dotenv()
+    AIProviderError = None
 
 app = FastAPI()
 
 # Allow frontend to call backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For local development
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
 class ChatRequest(BaseModel):
     message: str
 
-# Initialize Agent
+
 agent = None
-try:
-    if PortfolioAgent:
-        print("Initializing Portfolio Agent...")
+
+
+def get_agent():
+    """Return initialized agent, retrying once if startup initialization failed."""
+    global agent
+    if agent is not None:
+        return agent
+    if not PortfolioAgent:
+        return None
+    try:
+        logger.info("Initializing Portfolio Agent...")
         agent = PortfolioAgent()
-        print("Portfolio Agent initialized successfully.")
-    else:
-        print("PortfolioAgent class not available.")
-except Exception as e:
-    print(f"Error initializing agent: {e}")
+        logger.info("Portfolio Agent initialized successfully.")
+    except Exception as e:
+        logger.exception("Error initializing agent: %s", e)
+        agent = None
+    return agent
+
+
+# Attempt startup initialization
+get_agent()
+
 
 @app.get("/")
 def home():
-    status = "RAG Backend Running"
-    if agent:
-        status += " with Agent Active"
-    else:
-        status += " (Agent Failed to Load)"
-    return {"status": status}
+    active = agent is not None
+    status = "RAG Backend Running with Agent Active" if active else "RAG Backend Running (Agent Failed to Load)"
+    return {"status": status, "agent_ready": active}
+
+
+@app.get("/health")
+def health():
+    current_agent = get_agent()
+    if current_agent is None:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "degraded", "agent_ready": False},
+        )
+    details = current_agent.get_status()
+    return {"status": "ok", **details}
+
 
 @app.post("/chat")
 async def chat(request: ChatRequest):
-    if not agent:
-        return {"response": "Error: RAG Agent is not active. Please check backend logs."}
-    
+    message = request.message.strip()
+    if not message:
+        return JSONResponse(
+            status_code=400,
+            content={"error": "empty_message", "message": "Please enter a question."},
+        )
+
+    current_agent = get_agent()
+    if not current_agent:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "error": "agent_unavailable",
+                "message": "The AI assistant is temporarily unavailable. Please try again shortly.",
+            },
+        )
+
     try:
-        response = agent.get_response(request.message)
+        response = current_agent.get_response(message)
         return {"response": response}
     except Exception as e:
-        print(f"Error during chat: {e}")
-        return {"response": f"I'm encountering an error: {str(e)}"}
+        if AIProviderError and isinstance(e, AIProviderError):
+            logger.warning("Chat failed (%s): %s", e.code, e.user_message)
+            return JSONResponse(
+                status_code=e.status_code,
+                content={"error": e.code, "message": e.user_message},
+            )
+        logger.exception("Unexpected error during chat: %s", e)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error": "internal_error",
+                "message": "The AI service encountered an unexpected error. Please try again shortly.",
+            },
+        )
+
 
 @app.get("/linkedin_posts")
 async def linkedin_posts():
-    if not agent:
-        return {"error": "Error: RAG Agent is not active."}
-    
+    current_agent = get_agent()
+    if not current_agent:
+        return JSONResponse(
+            status_code=503,
+            content={"error": "agent_unavailable", "message": "RAG Agent is not active."},
+        )
+
     try:
-        response = agent.generate_linkedin_content()
+        response = current_agent.generate_linkedin_content()
         return {"content": response}
     except Exception as e:
-        print(f"Error generating LinkedIn content: {e}")
-        return {"error": f"Error: {str(e)}"}
+        if AIProviderError and isinstance(e, AIProviderError):
+            return JSONResponse(
+                status_code=e.status_code,
+                content={"error": e.code, "message": e.user_message},
+            )
+        logger.exception("Error generating LinkedIn content: %s", e)
+        return JSONResponse(
+            status_code=500,
+            content={"error": "internal_error", "message": "Could not generate LinkedIn content right now."},
+        )

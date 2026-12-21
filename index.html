@@ -27,7 +27,7 @@
 
     <!-- Editorial Portfolio Stylesheet -->
     <link rel="stylesheet" href="css/editorial.css?v=24">
-    <link rel="stylesheet" href="css/chat.css?v=4">
+    <link rel="stylesheet" href="css/chat.css?v=5">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -64,14 +64,6 @@
                     <i class="fas fa-chevron-down nav-resume-caret" aria-hidden="true"></i>
                 </button>
                 <div class="nav-resume-menu" id="resumeDropdownMenu" role="menu">
-                    <div class="nav-resume-notice" role="status">
-                        <span class="nav-resume-notice-title">
-                            <span class="nav-resume-dot" aria-hidden="true"></span>
-                            Updating Soon
-                        </span>
-                        <span class="nav-resume-notice-sub">Updated resumes will be available shortly.</span>
-                    </div>
-                    <!-- Re-enable once updated PDFs are ready in resumes/
                     <a role="menuitem" href="resumes/ai_engineer_resume.pdf" download="Yeshwanth_Dandu_AI_Engineer_Resume.pdf">
                         <span>AI Engineer</span>
                         <i class="fas fa-download" aria-hidden="true"></i>
@@ -84,11 +76,6 @@
                         <span>Data Scientist</span>
                         <i class="fas fa-download" aria-hidden="true"></i>
                     </a>
-                    <a role="menuitem" href="resumes/data_analyst_resume.pdf" download="Yeshwanth_Dandu_Data_Analyst_Resume.pdf">
-                        <span>Data Analyst</span>
-                        <i class="fas fa-download" aria-hidden="true"></i>
-                    </a>
-                    -->
                 </div>
             </div>
             <button type="button" class="preview-theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">
@@ -1015,8 +1002,8 @@
                     <div class="chat-title-wrap">
                         <h4 class="chat-title">Yeshwanth&rsquo;s AI Agent</h4>
                         <span class="chat-status">
-                            <span class="chat-status-dot" aria-hidden="true"></span>
-                            RAG Assistant &middot; Online
+                            <span id="chat-status-dot" class="chat-status-dot" aria-hidden="true"></span>
+                            <span id="chat-status-text">RAG Assistant &middot; Online</span>
                         </span>
                     </div>
                 </div>
@@ -1058,7 +1045,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="js/config.js?v=1"></script>
-    <script src="js/chat.js?v=1"></script>
+    <script src="js/chat.js?v=2"></script>
     <script src="js/motion.js?v=2"></script>
     <script>
         (function () {
