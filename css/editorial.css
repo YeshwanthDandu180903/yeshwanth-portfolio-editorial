@@ -837,7 +837,7 @@ body {
     bottom: 0;
     transform: translateX(-50%);
     z-index: 2;
-    height: min(86vh, 800px);
+    height: min(74vh, 660px);
     display: flex;
     align-items: flex-end;
     justify-content: center;
