@@ -859,6 +859,177 @@ body {
     filter: drop-shadow(0 18px 46px rgba(0, 0, 0, 0.55));
 }
 
+/* Mobile-only 3D floating tech terms above the tablet */
+.hero-tablet-cloud {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .hero-tablet-cloud {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        perspective: 680px;
+        transform-style: preserve-3d;
+        z-index: 3;
+    }
+
+    .tablet-word {
+        position: absolute;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        line-height: 1;
+        user-select: none;
+        transform-style: preserve-3d;
+        will-change: transform, opacity;
+        animation: tabletWordFloat var(--tw-dur, 4.6s) ease-in-out var(--tw-delay, 0s) infinite;
+    }
+
+    /* Foreground hero word right above the tablet bevel */
+    .tw-genai {
+        right: 3%;
+        top: 44%;
+        font-size: clamp(0.88rem, 3.8vw, 1.08rem);
+        color: var(--eh-accent);
+        --tw-rot: rotateX(16deg) rotateY(-20deg) rotateZ(-6deg);
+        --tw-dur: 4.2s;
+        --tw-delay: 0s;
+        text-shadow:
+            0 1px 0 rgba(12, 86, 73, 0.9),
+            1px 2px 0 rgba(12, 86, 73, 0.7),
+            2px 3px 0 rgba(12, 86, 73, 0.45),
+            0 8px 16px rgba(15, 118, 110, 0.28);
+    }
+
+    .tw-rag {
+        right: 22%;
+        top: 34%;
+        font-size: clamp(0.76rem, 3.3vw, 0.94rem);
+        color: var(--eh-text);
+        --tw-rot: rotateX(14deg) rotateY(-16deg) rotateZ(5deg);
+        --tw-dur: 4.9s;
+        --tw-delay: -1.1s;
+        text-shadow:
+            0 1px 0 rgba(15, 23, 42, 0.65),
+            1px 2px 0 rgba(15, 23, 42, 0.35),
+            0 7px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    .tw-llms {
+        right: 4%;
+        top: 28%;
+        font-size: clamp(0.72rem, 3.1vw, 0.88rem);
+        color: var(--eh-text);
+        --tw-rot: rotateX(18deg) rotateY(-24deg) rotateZ(-8deg);
+        --tw-dur: 5.3s;
+        --tw-delay: -2.2s;
+        opacity: 0.9;
+        text-shadow:
+            0 1px 0 rgba(15, 23, 42, 0.55),
+            1px 2px 0 rgba(15, 23, 42, 0.28),
+            0 6px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .tw-python {
+        right: 17%;
+        top: 19%;
+        font-size: clamp(0.68rem, 2.9vw, 0.82rem);
+        color: var(--eh-accent);
+        --tw-rot: rotateX(12deg) rotateY(-18deg) rotateZ(4deg);
+        --tw-dur: 5.6s;
+        --tw-delay: -0.6s;
+        opacity: 0.82;
+        text-shadow:
+            0 1px 0 rgba(12, 86, 73, 0.55),
+            1px 2px 0 rgba(12, 86, 73, 0.25),
+            0 5px 10px rgba(15, 118, 110, 0.2);
+    }
+
+    .tw-ml {
+        right: 5%;
+        top: 12%;
+        font-size: clamp(0.64rem, 2.7vw, 0.76rem);
+        color: var(--eh-text-muted);
+        --tw-rot: rotateX(20deg) rotateY(-22deg) rotateZ(-5deg);
+        --tw-dur: 4.5s;
+        --tw-delay: -1.8s;
+        opacity: 0.75;
+        text-shadow:
+            0 1px 0 rgba(15, 23, 42, 0.35),
+            0 4px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] .tw-genai,
+    [data-theme="dark"] .tw-python {
+        text-shadow:
+            0 1px 0 rgba(10, 56, 48, 0.95),
+            1px 2px 0 rgba(10, 56, 48, 0.7),
+            0 0 14px rgba(94, 184, 163, 0.45),
+            0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .tw-rag,
+    [data-theme="dark"] .tw-llms,
+    [data-theme="dark"] .tw-ml {
+        text-shadow:
+            0 1px 0 rgba(0, 0, 0, 0.85),
+            1px 2px 0 rgba(0, 0, 0, 0.5),
+            0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Subtle rising light specks emerging from the tablet edge */
+    .tablet-spark {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--eh-accent);
+        box-shadow: 0 0 8px rgba(94, 184, 163, 0.65);
+        opacity: 0;
+        animation: tabletSparkRise 3.2s ease-out infinite;
+    }
+
+    .ts-1 { right: 28%; top: 53%; animation-delay: 0s; }
+    .ts-2 { right: 16%; top: 50%; animation-delay: 1.1s; width: 3.5px; height: 3.5px; }
+    .ts-3 { right: 7%;  top: 48%; animation-delay: 2.0s; width: 3px; height: 3px; }
+
+    @keyframes tabletWordFloat {
+        0%, 100% {
+            transform: var(--tw-rot) translate3d(0, 0, 12px);
+        }
+        50% {
+            transform: var(--tw-rot) translate3d(0, -7px, 28px);
+        }
+    }
+
+    @keyframes tabletSparkRise {
+        0% {
+            transform: translate3d(0, 4px, 0) scale(0.6);
+            opacity: 0;
+        }
+        25% {
+            opacity: 0.78;
+        }
+        100% {
+            transform: translate3d(2px, -28px, 0) scale(0.2);
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tablet-word,
+    .tablet-spark {
+        animation: none !important;
+    }
+    .tablet-spark {
+        display: none;
+    }
+}
+
 /* ----------------------------------------------------------
    LAYER 4 — CORNER EDITORIAL METADATA & CTAs
    ---------------------------------------------------------- */
