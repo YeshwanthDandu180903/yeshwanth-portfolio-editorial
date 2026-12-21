@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let isSending = false;
     let lastHealthCheck = 0;
 
-    const CONTACT_EMAIL = 'yeshwanthdandu2003@gmail.com';
     const CHAT_TIMEOUT_MS = 25000;
     const HEALTH_TIMEOUT_MS = 8000;
     const HEALTH_TTL_MS = 60000;
@@ -224,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             appendSafeLines(
                 messageDiv,
-                reasonMessage || 'Sorry, the live AI assistant is temporarily unavailable right now. Please retry in a moment or reach out directly.'
+                reasonMessage || 'Sorry, the live AI assistant is temporarily unavailable right now. Please retry in a moment.'
             );
         }
 
@@ -239,12 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
             sendMessage(query, { isRetry: true });
         });
         actions.appendChild(retryBtn);
-
-        const emailLink = document.createElement('a');
-        emailLink.className = 'chat-inline-link';
-        emailLink.href = `mailto:${CONTACT_EMAIL}`;
-        emailLink.textContent = CONTACT_EMAIL;
-        actions.appendChild(emailLink);
 
         messageDiv.appendChild(actions);
         chatMessages.appendChild(messageDiv);
@@ -341,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     : 'The AI server took too long to respond (it may be waking up). Please retry in a few seconds.')
                 : (fallbackAnswer
                     ? 'Unable to reach the live AI right now — showing a quick summary from Yeshwanth\'s portfolio.'
-                    : 'Unable to reach the AI backend right now. Please retry in a moment or email Yeshwanth directly.');
+                    : 'Unable to reach the AI backend right now. Please retry in a moment.');
 
             addFallbackOrErrorMessage({
                 query: userText,

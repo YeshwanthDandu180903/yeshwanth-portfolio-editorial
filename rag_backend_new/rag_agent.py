@@ -166,7 +166,7 @@ class PortfolioAgent:
                 logger.exception("Groq authentication failed: %s", e)
                 raise AIProviderError(
                     code="auth_error",
-                    user_message="The AI assistant is temporarily misconfigured. Please try again later or email yeshwanthdandu2003@gmail.com.",
+                    user_message="The AI assistant is temporarily misconfigured. Please try again later.",
                     status_code=503,
                 ) from e
 
