@@ -12,7 +12,7 @@ A clean, magazine-inspired 9-section portfolio showcasing production AI, Multi-T
 6. **Selected Projects** — 4 compact flagship system cards with custom architecture SVGs + 4 archive entries + category filtering.
 7. **Certifications** — Oracle AI Vector Search, Oracle OCI 2025 GenAI, Udemy LLM Engineering, and Forage GenAI Data Analytics.
 8. **Education** — Academic ledger with B.Tech CSE (Data Science), Diploma EEE, and SSC scores.
-9. **Let's Connect & Footer** — Hairline contact directory + EmailJS quick message form.
+9. **Let's Connect & Footer** — Hairline contact directory + WhatsApp quick message form.
 
 ## Local Preview
 
